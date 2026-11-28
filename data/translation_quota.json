@@ -131,45 +131,94 @@
       }
     },
     "46155379734-1": {
-      "closed": false,
+      "closed": true,
       "day": "2026-11-28",
       "limits": {
         "gemini-3.1-flash-lite": 75,
         "gemini-3.5-flash-lite": 75
       },
-      "used": {}
+      "started": true,
+      "used": {
+        "gemini-3.1-flash-lite": 8,
+        "gemini-3.5-flash-lite": 40
+      }
     }
   },
   "models": {
     "gemini-3.1-flash-lite": {
       "blocked_reason": "transient",
-      "blocked_until": 1795825256.4013948,
-      "consecutive_errors": 0,
+      "blocked_until": 1795881063.5316803,
+      "consecutive_errors": 1,
       "days": {
         "2026-11-26": 144,
         "2026-11-27": 119,
-        "2026-11-28": 149
+        "2026-11-28": 82
       },
       "recent": [],
       "usage": {
-        "candidatesTokenCount": 19271236,
-        "promptTokenCount": 25204658,
+        "candidatesTokenCount": 19280247,
+        "promptTokenCount": 25216707,
         "thoughtsTokenCount": 0
       }
     },
     "gemini-3.5-flash-lite": {
       "blocked_reason": "transient",
-      "blocked_until": 1795846075.421249,
+      "blocked_until": 1795881016.1521132,
       "consecutive_errors": 0,
       "days": {
         "2026-11-26": 143,
         "2026-11-27": 227,
-        "2026-11-28": 150
+        "2026-11-28": 115
       },
-      "recent": [],
+      "recent": [
+        {
+          "at": 1795881184.0712664,
+          "tokens": 21147
+        },
+        {
+          "at": 1795881184.1736488,
+          "tokens": 14075
+        },
+        {
+          "at": 1795881184.2388532,
+          "tokens": 4765
+        },
+        {
+          "at": 1795881199.2023256,
+          "tokens": 12392
+        },
+        {
+          "at": 1795881199.2874475,
+          "tokens": 3651
+        },
+        {
+          "at": 1795881212.8197625,
+          "tokens": 18696
+        },
+        {
+          "at": 1795881212.9045818,
+          "tokens": 6056
+        },
+        {
+          "at": 1795881230.2365236,
+          "tokens": 20715
+        },
+        {
+          "at": 1795881230.3291008,
+          "tokens": 19638
+        },
+        {
+          "at": 1795881230.4019186,
+          "tokens": 11624
+        },
+        {
+          "at": 1795881230.469668,
+          "tokens": 3439
+        }
+      ],
       "usage": {
-        "candidatesTokenCount": 34130954,
-        "promptTokenCount": 44392680,
+        "candidatesTokenCount": 34179530,
+        "promptTokenCount": 44457286,
         "thoughtsTokenCount": 0
       }
     }
