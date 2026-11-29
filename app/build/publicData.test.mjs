@@ -63,7 +63,7 @@ async function snapshot(root) {
   await walk(root)
   return result
 }
-async function fixture(compressed = false) {
+async function fixture(compressed = false, { splitBuyer = false } = {}) {
   const paths = await directory()
   const writePage = (prefix, value) => page(paths.publicDir, prefix, value, compressed)
   const buyerId = `buyer_${'1'.repeat(20)}`
@@ -72,7 +72,14 @@ async function fixture(compressed = false) {
     buyer_id: buyerId,
     records: [{ signal_id: 'sig_current' }, { signal_id: 'sig_award' }, { signal_id: 'sig_older' }],
   }
-  const buyerUrl = await writePage(`buyers/${buyerId}`, buyer)
+  let publishedBuyer = buyer
+  if (splitBuyer) {
+    const { records, ...identity } = buyer
+    const newest = await writePage(`buyers/${buyerId}`, { ...identity, records: records.slice(0, 2) })
+    const oldest = await writePage(`buyers/${buyerId}`, { ...identity, records: records.slice(2) })
+    publishedBuyer = { ...identity, parts: [{ url: newest, count: 2 }, { url: oldest, count: 1 }] }
+  }
+  const buyerUrl = await writePage(`buyers/${buyerId}`, publishedBuyer)
   const signal = {
     id: 'sig_current',
     title: 'CRM delivery',
@@ -136,7 +143,7 @@ async function fixture(compressed = false) {
     ...paths,
     current,
     signal,
-    buyer,
+    buyer: publishedBuyer,
     buyerUrl,
     recordUrl,
     awardRecordUrl,
@@ -156,6 +163,20 @@ afterEach(async () => {
       throw new Error('Refusing cleanup outside the exact test temporary directories')
     await rm(absolute, { recursive: true, force: true })
   }
+})
+
+test('the build includes all buyer parts and follows history linked from the last part', async () => {
+  const source = await fixture(true, { splitBuyer: true })
+  source.current.current_feed.records.sig_older = {
+    url: await historyPage(source.publicDir, { sig_older: { signal: { id: 'sig_older' } } }),
+    view: 'history',
+  }
+  await source.roots()
+  await copyPublicAssets(source)
+  for (const part of source.buyer.parts)
+    expect(await readFile(join(source.outDir, 'data', part.url))).toEqual(
+      await readFile(join(source.publicDir, 'data', part.url)),
+    )
 })
 
 test('the sharded feed builds without a legacy dataset and preserves shared record and buyer files', async () => {

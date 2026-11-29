@@ -352,15 +352,45 @@ export async function copyPublicAssets(options) {
       throw new Error('Buyer bucket includes identities outside its manifest')
     for (const [buyerId, reference] of references) {
       const buyer = object(buyers[buyerId], buyerId)
-      const records = rows(buyer.records, path)
       if (
         buyer.buyer_id !== buyerId ||
-        records.length !== reference.count ||
         (!page.buyers && !path.startsWith(`buyers/${buyerId}-`))
       )
         throw new Error('Buyer history identity or count mismatch')
-      if (anchoredBuyers.has(`${path}|${buyerId}`))
-        for (const record of records) historyIds.add(ident(record.signal_id))
+      const anchored = anchoredBuyers.has(`${path}|${buyerId}`)
+      const checkBuyerRecords = (value, count) => {
+        const records = rows(value, path)
+        if (records.length !== count) throw new Error('Buyer history identity or count mismatch')
+        if (anchored)
+          for (const record of records) historyIds.add(ident(record.signal_id))
+      }
+      if (!Object.hasOwn(buyer, 'parts')) {
+        checkBuyerRecords(buyer.records, reference.count)
+        continue
+      }
+      const parts = rows(buyer.parts, path).map((part) => pointer(part, 'buyer history part'))
+      if (
+        buyer.schema_version !== '1.0' ||
+        Object.hasOwn(buyer, 'records') ||
+        parts.length < 2 ||
+        parts.reduce((count, part) => count + part.count, 0) !== reference.count
+      )
+        throw new Error('Invalid buyer history parts')
+      const paths = new Set([path])
+      for (const part of parts) {
+        if (!part.url.startsWith(`buyers/${buyerId}-`) || paths.has(part.url) || part.count < 1)
+          throw new Error('Invalid buyer history part reference')
+        paths.add(part.url)
+        const detail = await loadPage(part.url, 'buyers')
+        if (
+          detail.buyer_id !== buyerId ||
+          detail.identity_basis !== buyer.identity_basis ||
+          Object.hasOwn(detail, 'parts') ||
+          Object.hasOwn(detail, 'buyers')
+        )
+          throw new Error('Buyer history part identity mismatch')
+        checkBuyerRecords(detail.records, part.count)
+      }
     }
   })
   if (
