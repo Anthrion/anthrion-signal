@@ -24,6 +24,14 @@ DECISION_FIELDS = ("prefilter_score", "prefilter_matches", "discovery_families",
                    "matched_capabilities", "discovery_version", "exclusion_reasons", "capability_evidence", "scope_evidence", "categories")
 
 
+def history_translations(root, signals):
+    # Translation lookup and its review ledger use these source fields. Dumping
+    # the full model would also copy every lot, document and evidence passage.
+    return available_translations(root, ({
+        "id": signal.id, "title": signal.title, "description": signal.description, "buyer_name": signal.buyer_name,
+    } for signal in signals))
+
+
 def retained_history(root, canonical, *, keep=None):
     # Pick the latest version even when it is outside the requested subset. A
     # later non-award or cancellation must still suppress an older award.
@@ -61,7 +69,7 @@ def prepare_awards(root, canonical, config, now, *, previous_markets=None, inclu
     candidates = [s for s in history if is_public_award(s.model_copy(update={"exclusion_reasons": []}), now)]
     if not include_context:
         history = []
-    translations = available_translations(root, candidates)
+    translations = history_translations(root, candidates)
     path = root / "data/discovery/award_classification.json.gz"
     try:
         cache = json.loads(gzip.decompress(path.read_bytes()))
@@ -125,7 +133,7 @@ def export_awards(root, canonical, config, now, record_manifest=None, context_si
     buyer_ids = {s.buyer_id for s in public_records if s.buyer_id}
     procedure_ids = {s.procedure_id for s in public_records if s.procedure_id}
     context = [s for s in history if s.buyer_id in buyer_ids or s.procedure_id in procedure_ids]
-    context_translations = available_translations(root, context)
+    context_translations = history_translations(root, context)
     context_translations.update(translations)
     context_translations.update(current_translations or {})
     attach_history(awards, history, context_translations)

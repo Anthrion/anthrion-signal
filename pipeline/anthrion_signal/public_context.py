@@ -4,7 +4,6 @@ This module neither scores company fit nor reads private company evidence. Names
 only grouped verbatim within a source; cross-source identities require identifiers.
 """
 import re
-from collections import defaultdict
 from html import unescape
 
 from .capability_matching import source_occurrences
@@ -247,18 +246,24 @@ def history_entry(signal):
 
 
 def attach_history(signals, history, translations=None):
-    buyers, procedures = defaultdict(list), defaultdict(list)
     latest = {s.id: enrich_signal(s) for s in history}
-    latest.update({s.id: enrich_signal(s) for s in signals})
+    latest.update((s.id, enrich_signal(s)) for s in signals)
+    buyers = {s.buyer_id: [] for s in signals if s.buyer_id}
+    procedures = {s.procedure_id: [] for s in signals}
     for signal in latest.values():
+        buyer = buyers.get(signal.buyer_id)
+        procedure = procedures.get(signal.procedure_id)
+        if buyer is None and procedure is None:
+            continue
         item = history_entry(signal)
         translation = (translations or {}).get(signal.id)
         translated = translation.model_dump() if hasattr(translation, "model_dump") else translation or {}
         if translated.get("source_hash") == digest([signal.title, signal.description]) and translated.get("title"):
             item["title_en"] = translated["title"]
-        if signal.buyer_id:
-            buyers[signal.buyer_id].append(item)
-        procedures[signal.procedure_id].append(item)
+        if buyer is not None:
+            buyer.append(item)
+        if procedure is not None:
+            procedure.append(item)
     def order(item):
         return (item["award_date"] or item["published_at"] or "", item["signal_id"])
     for buyer in buyers:
@@ -266,7 +271,7 @@ def attach_history(signals, history, translations=None):
     for procedure in procedures:
         procedures[procedure].sort(key=order)
     for signal in signals:
-        signal.buyer_history = buyers[signal.buyer_id]
+        signal.buyer_history = buyers.get(signal.buyer_id, [])
         signal.procedure_history = list(procedures[signal.procedure_id])
         # Retain source release lineage even where a normalized record was updated.
         known = {item["source_url"] for item in signal.procedure_history}

@@ -9,11 +9,17 @@ from .public_context import public_signal
 from .public_compression import check_size, decoded_limit
 from .utils import atomic_bytes, digest
 
+BUYER_PART_BYTES = 4 * 1024 * 1024
+
+
+def public_json_bytes(payload):
+    return json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
+
 
 def atomic_public_json(path, payload):
     # Identical source facts and content hashes, without indentation repeated in
     # every immutable public shard. Canonical storage retains its existing format.
-    body = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
+    body = public_json_bytes(payload)
     if path.suffix == ".gz":
         name = path.relative_to(path.parents[1]).as_posix()
         check_size(body, path.name if path.name in {"current.json.gz", "manifest.json.gz"} else name)
@@ -45,8 +51,7 @@ def bucket_files(root, kind, entries, target_bytes=512 * 1024):
         items, _ = buffers.pop(prefix)
         body = (b'{"' + field.encode() + b'":{' + b','.join(
             json.dumps(key).encode() + b':' + value for key, value in sorted(items)) + b'},"schema_version":"1.0"}')
-        if len(body) > decoded_limit(kind + "/bucket.json.gz"):
-            raise ValueError("A public detail exceeds the bounded download size")
+        check_size(body, f"{kind}/bucket-{prefix}-{parts[prefix]:03d}.json.gz")
         payload = json.loads(body)
         relative = f"{kind}/bucket-{prefix}-{parts[prefix]:03d}-{digest(payload)[:16]}.json.gz"
         parts[prefix] += 1
@@ -58,7 +63,7 @@ def bucket_files(root, kind, entries, target_bytes=512 * 1024):
             raise ValueError("Invalid or duplicate public detail identity")
         seen.add(key)
         prefix = digest(key)[:2]
-        body = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+        body = public_json_bytes(payload)
         size = len(json.dumps(key).encode()) + len(body) + 2
         if prefix in buffers and buffers[prefix][1] + size + 64 > target_bytes:
             flush(prefix)
@@ -70,6 +75,46 @@ def bucket_files(root, kind, entries, target_bytes=512 * 1024):
     return references
 
 
+def write_buyer_page(root, page):
+    ident = page["buyer_id"]
+    if not re.fullmatch(r"buyer_[a-f0-9]{20}", ident):
+        raise ValueError("Unsafe public buyer identifier")
+    relative = f"buyers/{ident}-{digest(page)[:16]}.json.gz"
+    atomic_public_json(root / "app/public/data" / relative, page)
+    return relative
+
+
+def buyer_payload(root, signal):
+    buyer = {"schema_version": "1.0", "buyer_id": signal.buyer_id, "buyer_name": signal.buyer_name,
+             "identity_basis": signal.buyer_identity_basis}
+    records = signal.buyer_history
+    overhead = len(public_json_bytes({**buyer, "records": []}))
+    limit = decoded_limit("buyers/buyer.json.gz")
+    parts = []
+    chunk, size = [], overhead
+
+    def save_part():
+        relative = write_buyer_page(root, {**buyer, "records": list(reversed(chunk))})
+        parts.append({"url": relative, "count": len(chunk)})
+
+    # Timelines are newest first. Filling parts from the oldest end preserves
+    # the earlier files when new notices are added at the front of a timeline.
+    for record in reversed(records):
+        weight = len(public_json_bytes(record))
+        if overhead + weight > limit:
+            raise ValueError(f"Buyer history event {record['signal_id']} for {signal.buyer_id} "
+                             f"exceeds the decoded size limit ({overhead + weight:,} > {limit:,} bytes)")
+        if chunk and size + 1 + weight > BUYER_PART_BYTES:
+            save_part()
+            chunk, size = [], overhead
+        size += weight + bool(chunk)
+        chunk.append(record)
+    if not parts:
+        return {**buyer, "records": records}
+    save_part()
+    return {**buyer, "parts": list(reversed(parts))}
+
+
 def buyer_files(root, signals):
     representatives = {}
     for signal in signals:
@@ -77,8 +122,7 @@ def buyer_files(root, signals):
             representatives.setdefault(signal.buyer_id, signal)
     def entries():
         for ident, signal in sorted(representatives.items()):
-            yield ident, {"schema_version": "1.0", "buyer_id": ident, "buyer_name": signal.buyer_name,
-                          "identity_basis": signal.buyer_identity_basis, "records": signal.buyer_history}
+            yield ident, buyer_payload(root, signal)
     paths = bucket_files(root, "buyers", entries())
     return {ident: {"url": path, "count": len(representatives[ident].buyer_history),
                     "identity_basis": representatives[ident].buyer_identity_basis} for ident, path in paths.items()}
@@ -107,10 +151,7 @@ def record_file(root, signal, translation=None, view="opportunities", buyer_refs
         if buyer_refs is not None and signal.buyer_id in buyer_refs:
             signal.buyer_history_ref = buyer_refs[signal.buyer_id]
         else:
-            buyer = {"schema_version": "1.0", "buyer_id": signal.buyer_id, "buyer_name": signal.buyer_name,
-                     "identity_basis": signal.buyer_identity_basis, "records": signal.buyer_history}
-            relative = f"buyers/{signal.buyer_id}-{digest(buyer)[:16]}.json.gz"
-            atomic_public_json(root / "app/public/data" / relative, buyer)
+            relative = write_buyer_page(root, buyer_payload(root, signal))
             signal.buyer_history_ref = {"url": relative, "count": len(signal.buyer_history),
                                         "identity_basis": signal.buyer_identity_basis}
             if buyer_refs is not None:

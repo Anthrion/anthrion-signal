@@ -9,6 +9,7 @@ from anthrion_signal.cli import public_data
 from anthrion_signal.discovery import prefilter
 from anthrion_signal.models import Dataset, EnglishText
 from anthrion_signal.public_context import attach_history
+from anthrion_signal.public_compression import DETAIL_LIMIT
 from anthrion_signal.public_feed import export_current, atomic_public_json, ranking_evidence
 from anthrion_signal.utils import atomic_json, digest, read_json
 
@@ -53,6 +54,41 @@ def test_indexes_keep_original_english_search_and_lazy_full_evidence(tmp_path, s
         *[p["url"] for p in data.current_feed["markets"].values()],
         *[p["url"] for p in data.current_feed["records"].values()],
     }
+
+
+def test_buyer_history_larger_than_a_detail_preserves_all_records(tmp_path, signal, config):
+    data = make_feed(tmp_path, signal, config)
+    title = "Été municipal " * 160_000
+    signal.buyer_history = [{**signal.buyer_history[0], "signal_id": f"old-{i}", "title": title} for i in range(8)]
+    assert len(title.encode()) * len(signal.buyer_history) > DETAIL_LIMIT
+    data.current_feed = export_current(tmp_path, data)
+    root = tmp_path / "app/public/data"
+    manifest = {**public_data(data), "signals": [], "translations": {}}
+    manifest["run"]["public_signals"] = 1
+    (root / "current.json").unlink()
+    atomic_public_json(root / "manifest.json", manifest)
+    atomic_public_json(root / "manifest.json.gz", manifest)
+
+    detail = read_json(root / data.current_feed["records"][signal.id]["url"], {})["records"][signal.id]
+    ref = detail["signal"]["buyer_history_ref"]
+    buyer = read_json(root / ref["url"], {})["buyers"][signal.buyer_id]
+    actual = []
+    for part in buyer["parts"]:
+        decoded = gzip.decompress((root / part["url"]).read_bytes())
+        assert len(decoded) <= DETAIL_LIMIT
+        records = json.loads(decoded)["records"]
+        assert len(records) == part["count"]
+        actual.extend(records)
+    assert actual == signal.buyer_history
+    assert len(actual) == ref["count"]
+
+    checker = runpy.run_path(str(Path(__file__).resolve().parents[2] / "scripts/check_public_output.py"))["check_public_output"]
+    inventory = tmp_path / "tmp/public-data-files.json"
+    assert checker(root / "manifest.json", inventory)[0] == 1
+    assert {part["url"] for part in buyer["parts"]}.issubset(json.loads(inventory.read_text()))
+    (root / buyer["parts"][-1]["url"]).unlink()
+    with pytest.raises(FileNotFoundError):
+        checker(root / "manifest.json")
 
 
 def test_compact_evidence_deduplicates_translation_without_losing_scope():
