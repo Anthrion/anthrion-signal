@@ -4,7 +4,7 @@ from datetime import UTC, datetime
 import pytest
 
 from anthrion_signal import cli
-from anthrion_signal.award_history import export_awards
+from anthrion_signal.award_history import export_awards, stage_history
 from anthrion_signal.collectors import RawRecord
 from anthrion_signal.discovery import is_public_award, is_public_opportunity, lifecycle, prefilter
 from anthrion_signal.discovery_retention import retain_rejected
@@ -83,6 +83,24 @@ def test_awards_use_archive_and_cache_without_reviving_cancellations(tmp_path, s
     # Identical scope reuses decisions; no hourly full-history classification.
     monkeypatch.setattr('anthrion_signal.award_history.prefilter', lambda *args: pytest.fail('Unchanged award was rescored'))
     assert export_awards(tmp_path, [award, cancelled], config, now) == first
+
+
+def test_staged_history_keeps_latest_relationships_and_canonical_precedence(tmp_path, signal, config, now):
+    signal.buyer_id, signal.buyer_identifiers, signal.buyer_name = None, [], "Current authority"
+    signal.procedure_id = "proc_current"
+    previous = signal.model_copy(update={"id": "previous", "status": "complete",
+                                         "updated_at": "2025-01-01T00:00:00Z"})
+    moved = previous.model_copy(update={"id": "moved"})
+    revised = moved.model_copy(update={"updated_at": "2025-02-01T00:00:00Z",
+                                       "buyer_name": "Other authority", "procedure_id": "proc_other"})
+    superseded = signal.model_copy(update={"title": "Archived version", "updated_at": "2099-01-01T00:00:00Z"})
+    archive = tmp_path / "data/archive/2025-01.jsonl.gz"
+    archive.parent.mkdir(parents=True)
+    archive.write_bytes(gzip.compress("\n".join(
+        s.model_dump_json() for s in (previous, moved, revised, superseded)).encode()))
+
+    _, history, _ = stage_history(tmp_path, [signal], config, now, [signal], None)
+    assert {s.id: s.title for s in history} == {previous.id: previous.title, signal.id: signal.title}
 
 
 def test_award_cache_invalidates_changed_scope_and_never_deletes_sources(tmp_path, signal, config, now):

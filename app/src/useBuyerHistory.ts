@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { BoundedCache, fetchJSON, safeDataPath } from './dataClient'
+import { BoundedCache, fetchJSON, safeDataPath, validHistoryRecord } from './dataClient'
 import type { HistoryRecord, Signal } from './types'
 
 interface BuyerPage {
@@ -21,14 +21,7 @@ export function validBuyerPage(value: unknown, buyerId: string): value is BuyerP
     page.buyer_id === buyerId &&
     !('parts' in page) &&
     Array.isArray(page.records) &&
-    page.records.every(
-      (record) =>
-        !!record &&
-        ['signal_id', 'title', 'status', 'source_url'].every(
-          (key) => typeof record[key as keyof HistoryRecord] === 'string',
-        ) &&
-        Array.isArray(record.lot_ids),
-    )
+    page.records.every(validHistoryRecord)
   )
 }
 function buyerEntry(value: unknown, buyerId: string) {

@@ -244,7 +244,7 @@ def test_release_workflows_keep_trusted_data_validation_and_tested_publication_s
     assert "python -m pytest -q" in pr_commands and "npm test" in pr_commands
     assert "npm run test:e2e:pr" in pr_commands and "node build/preparePrData.mjs" in pr_commands
     assert "cli export" not in pr_commands and "release_bundle.py pack" not in pr_commands
-    validation = next(s for s in collect["jobs"]["build"]["steps"] if s.get("name") == "Validate pipeline and public dataset")
+    validation = next(s for s in collect["jobs"]["build"]["steps"] if s.get("name") == "Validate public evidence and files")
     assert "check_public_output.py" in validation["run"] and "continue-on-error" not in validation
     assert "needs.build.result == 'failure' && github.event_name == 'schedule'" in collect["jobs"]["publish"]["if"]
     assert tests["concurrency"] == {

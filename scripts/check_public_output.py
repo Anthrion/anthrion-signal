@@ -13,7 +13,7 @@ from anthrion_signal.markets import MARKETS
 from anthrion_signal.public_context import PUBLIC_EXCLUDE
 from anthrion_signal.public_feed import current_summary, ranking_evidence, search_text
 from anthrion_signal.public_compression import decode_public_bytes
-from anthrion_signal.public_snapshot import PATHS, read_public_shard
+from anthrion_signal.public_snapshot import PATHS, procedure_parts, procedure_records, read_public_shard
 from anthrion_signal.record_reviews import GUIDANCE_COUNTRIES, validate_guidance
 from anthrion_signal.utils import clean, digest, retained_path
 
@@ -195,6 +195,8 @@ def check_public_output(path, inventory_path=None):
             record_paths[pointer["url"]][ident] = pointer
         buyer_references = defaultdict(dict)
         anchored_buyers = set()
+        procedure_references = {}
+        anchored_procedures = set()
         current_summaries, current_translations, legacy_index_facts = {}, {}, {}
         expected_markets = {market: set() for market in MARKETS}
         for relative, pointers in record_paths.items():
@@ -221,6 +223,12 @@ def check_public_output(path, inventory_path=None):
                 if ident in anchor_ids:
                     history_ids.update(event["signal_id"] for event in signal.procedure_history + signal.buyer_history
                                        if event.get("signal_id"))
+                for part, count in procedure_parts(detail):
+                    reference = signal.procedure_id, count
+                    if procedure_references.setdefault(part, reference) != reference:
+                        raise ValueError("Conflicting procedure history references")
+                    if ident in anchor_ids:
+                        anchored_procedures.add(part)
                 if signal.buyer_history_ref:
                     reference = signal.buyer_history_ref
                     buyer_url, count = reference["url"], reference["count"]
@@ -256,6 +264,10 @@ def check_public_output(path, inventory_path=None):
                 for event in buyer_records(buyers[buyer_id], buyer_id, count, load):
                     if (relative, buyer_id) in anchored_buyers:
                         history_ids.add(event["signal_id"])
+        for relative, (procedure_id, count) in procedure_references.items():
+            events = procedure_records(load(relative), procedure_id, count)
+            if relative in anchored_procedures:
+                history_ids.update(event["signal_id"] for event in events)
         context_ids = {ident for ident, pointer in records.items() if pointer.get("view") == "history"}
         if (set(records) != public_ids | award_ids | context_ids or context_ids - history_ids
                 or context_ids & (public_ids | award_ids) or public_ids & award_ids):

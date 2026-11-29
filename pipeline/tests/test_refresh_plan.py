@@ -61,7 +61,7 @@ def test_translation_checks_do_not_increase_source_polling_even_when_delayed(roo
     assert steps["Verify pipeline changes"]["if"] == "steps.plan.outputs.full_tests == 'true'"
     assert "--no-export" in steps["Collect public opportunities"]["run"]
     assert "if" not in steps["Compress retained snapshots"]
-    assert "unchanged" in steps["Validate pipeline and public dataset"]["if"]
+    assert "unchanged" in steps["Validate retained dataset"]["if"]
 
 
 @pytest.mark.parametrize("value", [None, [], {"code": "tested-code"}, "invalid-json"])
@@ -131,18 +131,21 @@ def test_data_validation_precedes_the_cache_receipt_and_only_pipeline_success_is
     workflow = yaml.load((ROOT / ".github/workflows/ingest-and-deploy.yml").read_text(), Loader=yaml.BaseLoader)
     steps = workflow["jobs"]["build"]["steps"]
     by_name = {step.get("name"): step for step in steps}
-    order = ["Verify pipeline changes", "Validate pipeline and public dataset",
+    order = ["Verify pipeline changes", "Validate retained dataset", "Export bounded public dataset",
+             "Validate public evidence and files", "Audit published English coverage",
              "Compact retained versions and prune unused inactive notices", "Package validated public data",
              "Cache validated public data", "Record successful pipeline regression",
              "Store and verify durable public export", "Persist canonical state"]
     assert [steps.index(by_name[name]) for name in order] == sorted(steps.index(by_name[name]) for name in order)
-    assert "steps.plan.outputs.full_tests == 'true'" in by_name["Validate pipeline and public dataset"]["if"]
+    assert "steps.plan.outputs.full_tests == 'true'" in by_name["Validate retained dataset"]["if"]
+    for predecessor, successor in zip(order[1:4], order[2:5]):
+        assert by_name[successor]["if"] == f"steps.{by_name[predecessor]['id']}.outcome == 'success'"
     retention = by_name["Compact retained versions and prune unused inactive notices"]
     assert retention["if"] == "steps.validate.outcome == 'success'"
     assert "prune --apply --daily" in retention["run"]
     assert "--validated" in by_name["Persist canonical state"]["run"]
     assert "--github-checkpoint" in by_name["Translate new and outstanding records"]["run"]
-    assert steps.index(by_name["Translate new and outstanding records"]) < steps.index(by_name["Validate pipeline and public dataset"])
+    assert steps.index(by_name["Translate new and outstanding records"]) < steps.index(by_name["Validate retained dataset"])
     assert workflow["jobs"]["build"]["concurrency"]["queue"] == "max"
 
 
@@ -174,7 +177,7 @@ def test_long_builds_refresh_scoped_credentials_before_each_write_phase():
     for name in ("Translate new and outstanding records", "Checkpoint verified translation progress"):
         assert steps.index(translation_token) < steps.index(by_name[name])
         assert by_name[name]["env"]["GH_TOKEN"] == "${{ steps.translation-token.outputs.token || github.token }}"
-    for name in ("Validate pipeline and public dataset", "Verify pipeline changes"):
+    for name in ("Audit published English coverage", "Verify pipeline changes"):
         assert steps.index(by_name[name]) < steps.index(publication_token)
     assert "continue-on-error" not in publication_token
     assert steps.index(publication_token) < steps.index(by_name["Persist canonical state"])

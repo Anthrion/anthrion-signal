@@ -4,6 +4,7 @@ import { isAvailableOpportunity } from './lib'
 import {
   BoundedCache,
   fetchJSON,
+  loadProcedureHistory,
   recordDetail,
   loadCurrentDataset,
   safeDataPath,
@@ -46,9 +47,14 @@ export function useSignalDetail(
         const value = cached ?? (await fetchJSON(path, controller.signal))
         const page = recordDetail(value, id)
         if (!page) throw new Error('Invalid detail')
+        const signal = await loadProcedureHistory(
+          page,
+          (relative) => fetchJSON(relative, controller.signal),
+          cache.current,
+        )
         if (!cached && !controller.signal.aborted) cache.current.set(path, value)
         if (!controller.signal.aborted)
-          setResult({ key, signal: page.signal, translation: page.translation, error: '' })
+          setResult({ key, signal, translation: page.translation, error: '' })
       } catch {
         if (!controller.signal.aborted)
           setResult({

@@ -6,6 +6,7 @@ import {
   isCurrentFeed,
   loadManifest,
   loadPages,
+  loadProcedureHistory,
   mergeSignalPages,
   recordDetail,
   safeDataPath,
@@ -72,6 +73,43 @@ const dataset: Dataset = {
   markets: {},
   translations: {},
 }
+
+test('procedure history loads in order and rejects incomplete and misidentified parts', async () => {
+  const procedureId = 'proc_fixture'
+  const signal = { ...record, procedure_id: procedureId, procedure_history: [] }
+  const versions = ['first', 'second'].map((id) => ({
+    signal_id: id,
+    title: 'Published notice',
+    status: 'complete',
+    source_url: 'https://example.org/notice',
+    lot_ids: [],
+  }))
+  const parts = versions.map((_, index) => ({
+    url: `procedures/${procedureId}-${String(index).repeat(16)}.json.gz`,
+    count: 1,
+  }))
+  const entry = recordDetail(
+    { schema_version: '1.0', signal, procedure_history_ref: { count: 2, parts } },
+    signal.id,
+  )!
+  const files = new Map(
+    parts.map((part, index) => [
+      part.url,
+      { schema_version: '1.0', procedure_id: procedureId, records: [versions[index]] },
+    ]),
+  )
+  const read = vi.fn(async (path: string) => files.get(path))
+  await expect(loadProcedureHistory(entry, read)).resolves.toEqual({
+    ...signal,
+    procedure_history: versions,
+  })
+  expect(read.mock.calls).toEqual(parts.map((part) => [part.url]))
+  files.set(parts[1].url, { ...files.get(parts[1].url)!, procedure_id: 'different' })
+  await expect(loadProcedureHistory(entry, read)).rejects.toThrow('Invalid procedure history part')
+  files.delete(parts[1].url)
+  await expect(loadProcedureHistory(entry, read)).rejects.toThrow('Invalid procedure history part')
+})
+
 afterEach(() => vi.unstubAllGlobals())
 describe('versioned static data', () => {
   test('bounded cache evicts least recently used values and never retains an oversized page', () => {
