@@ -11,6 +11,7 @@ from anthrion_signal.models import Dataset, EnglishText
 from anthrion_signal.public_context import attach_history
 from anthrion_signal.public_compression import DETAIL_LIMIT
 from anthrion_signal.public_feed import export_current, atomic_public_json, ranking_evidence
+from anthrion_signal.public_snapshot import read_public_snapshot
 from anthrion_signal.utils import atomic_json, digest, read_json
 
 
@@ -89,6 +90,43 @@ def test_buyer_history_larger_than_a_detail_preserves_all_records(tmp_path, sign
     (root / buyer["parts"][-1]["url"]).unlink()
     with pytest.raises(FileNotFoundError):
         checker(root / "manifest.json")
+
+
+def test_oversized_procedure_history_is_shared_and_reassembled_in_order(tmp_path, signal, config):
+    data = make_feed(tmp_path, signal, config)
+    text = "Révision du marché 🙂 " * 125_000
+    signal.procedure_history = [
+        {**signal.procedure_history[0], "signal_id": f"event-{i}", "title": text} for i in range(7)
+    ]
+    assert len(text.encode()) * len(signal.procedure_history) > DETAIL_LIMIT
+    other = signal.model_copy(update={"id": "same-procedure"})
+    data.signals.append(other)
+    data.translations[other.id] = data.translations[signal.id]
+    data.current_feed = export_current(tmp_path, data)
+    root = tmp_path / "app/public/data"
+    (root / "current.json").unlink()
+    manifest = {**public_data(data), "signals": [], "translations": {}}
+    manifest["run"]["public_signals"] = 2
+    atomic_public_json(root / "manifest.json", manifest)
+    atomic_public_json(root / "manifest.json.gz", manifest)
+
+    entries = [read_json(root / data.current_feed["records"][s.id]["url"], {})["records"][s.id]
+               for s in data.signals]
+    ref = entries[0]["procedure_history_ref"]
+    assert entries[1]["procedure_history_ref"] == ref
+    assert all(entry["signal"]["procedure_history"] == [] for entry in entries)
+    assert ref["count"] == len(signal.procedure_history)
+    for part in ref["parts"]:
+        assert len(gzip.decompress((root / part["url"]).read_bytes())) <= DETAIL_LIMIT
+    rebuilt = read_public_snapshot(root / "manifest.json")
+    assert all(s["procedure_history"] == signal.procedure_history for s in rebuilt["signals"])
+
+    checker = runpy.run_path(str(Path(__file__).resolve().parents[2] / "scripts/check_public_output.py"))["check_public_output"]
+    inventory = tmp_path / "tmp/public-data-files.json"
+    assert checker(root / "manifest.json", inventory)[0] == 2
+    assert {part["url"] for part in ref["parts"]} == {
+        name for name in json.loads(inventory.read_text()) if name.startswith("procedures/")
+    }
 
 
 def test_compact_evidence_deduplicates_translation_without_losing_scope():

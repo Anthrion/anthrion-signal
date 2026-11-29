@@ -212,11 +212,16 @@ def participation_requirements(signal, translation=None):
     return requirements
 
 
-def public_signal(signal, translation=None):
+def public_signal(signal, translation=None, *, include_procedure_history=True):
     enrich_signal(signal)
-    result = signal.model_dump(exclude=PUBLIC_EXCLUDE | ({"buyer_history"} if signal.buyer_history_ref else set()))
+    exclude = PUBLIC_EXCLUDE | ({"buyer_history"} if signal.buyer_history_ref else set())
+    if not include_procedure_history:
+        exclude.add("procedure_history")
+    result = signal.model_dump(exclude=exclude)
     if signal.buyer_history_ref:
         result["buyer_history"] = []
+    if not include_procedure_history:
+        result["procedure_history"] = []
     evidence = public_capability_evidence(signal, translation)
     result["capability_evidence"] = evidence
     # Every displayed label has a traceable source/translation passage.

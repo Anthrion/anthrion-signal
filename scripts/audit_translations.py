@@ -62,7 +62,7 @@ def main():
     parser.add_argument("--dataset", type=Path, default=Path("app/public/data/manifest.json"))
     parser.add_argument("--require-complete", action="store_true")
     args = parser.parse_args()
-    audit = audit_dataset(read_public_snapshot(args.dataset))
+    audit = audit_dataset(read_public_snapshot(args.dataset, include_procedure_history=False))
     print(json.dumps(audit, ensure_ascii=True, indent=2))
     if os.getenv("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as stream:

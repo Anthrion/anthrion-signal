@@ -9,6 +9,7 @@ const patterns = {
   records: /^records\/[A-Za-z0-9_-]{1,100}-[a-f0-9]{16}\.json(?:\.gz)?$/,
   buyers: /^buyers\/(?:buyer_[a-f0-9]{20}|bucket-[a-f0-9]{2}-\d+)-[a-f0-9]{16}\.json(?:\.gz)?$/,
   history: /^history\/[a-f0-9]{3,64}-[a-f0-9]{16}\.json\.gz$/,
+  procedures: /^procedures\/[A-Za-z0-9_-]{1,100}-[a-f0-9]{16}\.json\.gz$/,
 }
 function decode(body, path) {
   if (!path.endsWith('.json.gz')) return body
@@ -220,6 +221,7 @@ export async function copyPublicAssets(options) {
   )
     throw new Error('Compressed and plain root manifests disagree')
   const buyerReferences = new Map()
+  const procedureReferences = new Map()
   const historyIds = new Set()
   const anchoredBuyers = new Set()
   const buyersOf = (signal, anchor = false) => {
@@ -316,7 +318,28 @@ export async function copyPublicAssets(options) {
         (!bundled && !reference.url.startsWith(`records/${id}-`))
       )
         throw new Error('Record detail reference does not match its identity or view')
-      buyersOf(signal, baseIds.has(id))
+      const anchored = baseIds.has(id)
+      buyersOf(signal, anchored)
+      if (page.procedure_history_ref === undefined) return
+      if (!Array.isArray(signal.procedure_history) || signal.procedure_history.length !== 0)
+        throw new Error('Invalid procedure history reference')
+      const procedureId = ident(signal.procedure_id)
+      const history = object(page.procedure_history_ref, 'procedure history')
+      const parts = rows(history.parts, 'procedure history parts').map((part) =>
+        pointer(part, 'procedure history part'),
+      )
+      if (!parts.length || parts.reduce((count, part) => count + part.count, 0) !== history.count)
+        throw new Error('Procedure history count mismatch')
+      const seen = new Set()
+      for (const { url, count } of parts) {
+        if (!url.startsWith(`procedures/${procedureId}-`) || count < 1 || seen.has(url))
+          throw new Error('Invalid procedure history part reference')
+        seen.add(url)
+        const previous = procedureReferences.get(url)
+        if (previous && (previous.procedureId !== procedureId || previous.count !== count))
+          throw new Error('Conflicting procedure history references')
+        procedureReferences.set(url, { procedureId, count, anchored: anchored || previous?.anchored })
+      }
     }
     const individual = []
     const buckets = new Map()
@@ -392,6 +415,14 @@ export async function copyPublicAssets(options) {
         checkBuyerRecords(detail.records, part.count)
       }
     }
+  })
+  await boundedEach([...procedureReferences], async ([path, { procedureId, count, anchored }]) => {
+    const page = await loadPage(path, 'procedures')
+    const records = rows(page.records, path)
+    if (page.procedure_id !== procedureId || records.length !== count)
+      throw new Error('Procedure history part identity or count mismatch')
+    if (anchored)
+      for (const record of records) historyIds.add(ident(record.signal_id))
   })
   if (
     hasFeed &&

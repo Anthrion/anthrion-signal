@@ -179,6 +179,33 @@ test('the build includes all buyer parts and follows history linked from the las
     )
 })
 
+test('the build includes shared procedure history and its linked historical record', async () => {
+  const source = await fixture(true)
+  const signal = { ...source.signal, procedure_id: 'proc_shared', procedure_history: [] }
+  const part = await page(
+    source.publicDir,
+    'procedures/proc_shared',
+    { schema_version: '1.0', procedure_id: 'proc_shared', records: [{ signal_id: 'earlier_notice' }] },
+    true,
+  )
+  const record = await page(
+    source.publicDir,
+    'records/sig_current',
+    { schema_version: '1.0', signal, procedure_history_ref: { count: 1, parts: [{ url: part, count: 1 }] } },
+    true,
+  )
+  const history = await historyPage(source.publicDir, { earlier_notice: { signal: { id: 'earlier_notice' } } })
+  const records = source.current.current_feed.records
+  records.sig_current.url = record
+  records.earlier_notice = { url: history, view: 'history' }
+  await source.roots()
+  await copyPublicAssets(source)
+  for (const dependency of [part, history])
+    expect(await readFile(join(source.outDir, 'data', dependency))).toEqual(
+      await readFile(join(source.publicDir, 'data', dependency)),
+    )
+})
+
 test('the sharded feed builds without a legacy dataset and preserves shared record and buyer files', async () => {
   const source = await fixture(true)
   const secondId = `buyer_${'2'.repeat(20)}`

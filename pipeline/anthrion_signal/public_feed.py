@@ -3,13 +3,15 @@ import gzip
 import json
 import re
 from collections import defaultdict
+from itertools import chain
 
 from .markets import MARKETS
 from .public_context import public_signal
 from .public_compression import check_size, decoded_limit
 from .utils import atomic_bytes, digest
 
-BUYER_PART_BYTES = 4 * 1024 * 1024
+TIMELINE_PART_BYTES = 4 * 1024 * 1024
+INLINE_PROCEDURE_BYTES = 512 * 1024
 
 
 def public_json_bytes(payload):
@@ -51,7 +53,8 @@ def bucket_files(root, kind, entries, target_bytes=512 * 1024):
         items, _ = buffers.pop(prefix)
         body = (b'{"' + field.encode() + b'":{' + b','.join(
             json.dumps(key).encode() + b':' + value for key, value in sorted(items)) + b'},"schema_version":"1.0"}')
-        check_size(body, f"{kind}/bucket-{prefix}-{parts[prefix]:03d}.json.gz")
+        label = items[0][0] if len(items) == 1 else f"bucket-{prefix}-{parts[prefix]:03d}"
+        check_size(body, f"{kind}/{label}.json.gz")
         payload = json.loads(body)
         relative = f"{kind}/bucket-{prefix}-{parts[prefix]:03d}-{digest(payload)[:16]}.json.gz"
         parts[prefix] += 1
@@ -84,35 +87,69 @@ def write_buyer_page(root, page):
     return relative
 
 
+def timeline_batches(records, metadata, kind):
+    overhead = len(public_json_bytes({**metadata, "records": []}))
+    limit = decoded_limit(f"{kind}/part.json.gz")
+    chunk, size = [], overhead
+    for record in records:
+        weight = len(public_json_bytes(record))
+        if overhead + weight > limit:
+            raise ValueError(f"{kind} history event {record['signal_id']} exceeds the decoded size limit "
+                             f"({overhead + weight:,} > {limit:,} bytes)")
+        if chunk and size + 1 + weight > TIMELINE_PART_BYTES:
+            yield chunk, size
+            chunk, size = [], overhead
+        size += weight + bool(chunk)
+        chunk.append(record)
+    if chunk:
+        yield chunk, size
+
+
 def buyer_payload(root, signal):
     buyer = {"schema_version": "1.0", "buyer_id": signal.buyer_id, "buyer_name": signal.buyer_name,
              "identity_basis": signal.buyer_identity_basis}
     records = signal.buyer_history
-    overhead = len(public_json_bytes({**buyer, "records": []}))
-    limit = decoded_limit("buyers/buyer.json.gz")
+    # Filling pages from the oldest end keeps old pages stable as new notices arrive.
+    batches = list(timeline_batches(reversed(records), buyer, "buyers"))
+    if len(batches) < 2:
+        return {**buyer, "records": records}
     parts = []
-    chunk, size = [], overhead
-
-    def save_part():
+    for chunk, _ in reversed(batches):
         relative = write_buyer_page(root, {**buyer, "records": list(reversed(chunk))})
         parts.append({"url": relative, "count": len(chunk)})
+    return {**buyer, "parts": parts}
 
-    # Timelines are newest first. Filling parts from the oldest end preserves
-    # the earlier files when new notices are added at the front of a timeline.
-    for record in reversed(records):
-        weight = len(public_json_bytes(record))
-        if overhead + weight > limit:
-            raise ValueError(f"Buyer history event {record['signal_id']} for {signal.buyer_id} "
-                             f"exceeds the decoded size limit ({overhead + weight:,} > {limit:,} bytes)")
-        if chunk and size + 1 + weight > BUYER_PART_BYTES:
-            save_part()
-            chunk, size = [], overhead
-        size += weight + bool(chunk)
-        chunk.append(record)
-    if not parts:
-        return {**buyer, "records": records}
-    save_part()
-    return {**buyer, "parts": list(reversed(parts))}
+
+def procedure_reference(root, signal, timelines, written):
+    if not signal.procedure_history:
+        return None
+    metadata = {"schema_version": "1.0", "procedure_id": signal.procedure_id}
+    # Related notices share the same event objects, with provenance appended as needed.
+    key = (signal.procedure_id, tuple(map(id, signal.procedure_history)))
+    if key in timelines:
+        return timelines[key]
+    batches = timeline_batches(signal.procedure_history, metadata, "procedures")
+    first, size = next(batches)
+    if size <= INLINE_PROCEDURE_BYTES:
+        # A second part can only follow a short first part when the next event is large.
+        second = next(batches, None)
+        if second is None:
+            timelines[key] = None
+            return None
+        batches = chain((second,), batches)
+    if not re.fullmatch(r"[A-Za-z0-9_-]{1,100}", signal.procedure_id or ""):
+        raise ValueError("Unsafe public procedure identifier")
+    parts = []
+    for chunk in chain((first,), (rows for rows, _ in batches)):
+        page = {**metadata, "records": chunk}
+        relative = f"procedures/{signal.procedure_id}-{digest(page)[:16]}.json.gz"
+        if relative not in written:
+            atomic_public_json(root / "app/public/data" / relative, page)
+            written.add(relative)
+        parts.append({"url": relative, "count": len(chunk)})
+    reference = {"count": len(signal.procedure_history), "parts": parts}
+    timelines[key] = reference
+    return reference
 
 
 def buyer_files(root, signals):
@@ -129,12 +166,17 @@ def buyer_files(root, signals):
 
 
 def record_files(root, signals, translations, buyer_refs, award_ids=()):
+    timelines, written = {}, set()
+
     def entries():
         for signal in sorted(signals, key=lambda item: item.id):
             if signal.buyer_id in buyer_refs:
                 signal.buyer_history_ref = buyer_refs[signal.buyer_id]
             translation = translations.get(signal.id)
-            payload = {"signal": public_signal(signal, translation)}
+            procedure = procedure_reference(root, signal, timelines, written)
+            payload = {"signal": public_signal(signal, translation, include_procedure_history=procedure is None)}
+            if procedure:
+                payload["procedure_history_ref"] = procedure
             if translation:
                 payload["translation"] = translation.model_dump() if hasattr(translation, "model_dump") else translation
             yield signal.id, payload
@@ -156,8 +198,11 @@ def record_file(root, signal, translation=None, view="opportunities", buyer_refs
                                         "identity_basis": signal.buyer_identity_basis}
             if buyer_refs is not None:
                 buyer_refs[signal.buyer_id] = signal.buyer_history_ref
-    item = public_signal(signal, translation)
+    procedure = procedure_reference(root, signal, {}, set())
+    item = public_signal(signal, translation, include_procedure_history=procedure is None)
     payload = {"schema_version": "1.0", "signal": item}
+    if procedure:
+        payload["procedure_history_ref"] = procedure
     if translation:
         payload["translation"] = translation.model_dump() if hasattr(translation, "model_dump") else translation
     relative = f"records/{signal.id}-{digest(payload)[:16]}.json.gz"
@@ -229,7 +274,8 @@ def export_current(root, dataset, award_records=None):
     records.update(record_files(root, missing, dataset.translations, buyer_files(root, missing)))
     for signal in dataset.signals:
         translation = dataset.translations.get(signal.id)
-        summaries[signal.id] = current_summary(public_signal(signal, translation), signal, translation)
+        summaries[signal.id] = current_summary(
+            public_signal(signal, translation, include_procedure_history=False), signal, translation)
         if translation:
             translations[signal.id] = {**translation.model_dump(), "description": ""}
     manifest = {"version": "1.0", "markets": {}, "records": records}

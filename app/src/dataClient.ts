@@ -1,4 +1,4 @@
-import type { CurrentFeedManifest, Dataset, EnglishText, Signal } from './types'
+import type { CurrentFeedManifest, Dataset, EnglishText, HistoryRecord, Signal } from './types'
 import { marketGroups } from './lib'
 
 export interface SignalPage {
@@ -10,6 +10,7 @@ export interface DetailPage {
   schema_version: string
   signal: Signal
   translation?: EnglishText
+  procedure_history_ref?: unknown
 }
 const object = (value: unknown): value is Record<string, unknown> =>
   !!value && typeof value === 'object' && !Array.isArray(value)
@@ -176,7 +177,7 @@ export function isCurrentFeed(value: unknown): value is CurrentFeedManifest {
 }
 export function safeDataPath(
   path: string,
-  kind: 'current' | 'awards' | 'records' | 'buyers' | 'history',
+  kind: 'current' | 'awards' | 'records' | 'buyers' | 'history' | 'procedures',
 ) {
   const patterns = {
     current: /^current\/[A-Z]+-[a-f0-9]{16}\.json(?:\.gz)?$/,
@@ -184,6 +185,7 @@ export function safeDataPath(
     records: /^records\/[A-Za-z0-9_-]+-[a-f0-9]{16}\.json(?:\.gz)?$/,
     buyers: /^buyers\/(?:buyer_[A-Za-z0-9_-]+|bucket-[a-f0-9]{2}-\d+)-[a-f0-9]{16}\.json(?:\.gz)?$/,
     history: /^history\/[a-f0-9]{3,64}-[a-f0-9]{16}\.json\.gz$/,
+    procedures: /^procedures\/[A-Za-z0-9_-]{1,100}-[a-f0-9]{16}\.json\.gz$/,
   }
   if (!patterns[kind]?.test(path)) throw new Error('The data file reference could not be verified.')
   return path
@@ -202,7 +204,68 @@ export function recordDetail(value: unknown, id: string): DetailPage | null {
     schema_version: String(value.schema_version),
     signal: detail.signal,
     translation: detail.translation,
+    ...(detail.procedure_history_ref === undefined
+      ? {}
+      : { procedure_history_ref: detail.procedure_history_ref }),
   }
+}
+export function validHistoryRecord(value: unknown): value is HistoryRecord {
+  return (
+    object(value) &&
+    ['signal_id', 'title', 'status', 'source_url'].every((key) => typeof value[key] === 'string') &&
+    Array.isArray(value.lot_ids)
+  )
+}
+export async function loadProcedureHistory(
+  detail: DetailPage,
+  read: (path: string) => Promise<unknown>,
+  cache?: BoundedCache<unknown>,
+): Promise<Signal> {
+  const { signal, procedure_history_ref: reference } = detail
+  if (reference === undefined) return signal
+  if (
+    !object(reference) ||
+    !signal.procedure_id ||
+    !Array.isArray(signal.procedure_history) ||
+    signal.procedure_history.length ||
+    !Array.isArray(reference.parts) ||
+    !reference.parts.length
+  )
+    throw new Error('Invalid procedure history')
+  const parts = new Map<string, number>()
+  let total = 0
+  for (const part of reference.parts) {
+    if (
+      !object(part) ||
+      typeof part.url !== 'string' ||
+      !part.url.startsWith(`procedures/${signal.procedure_id}-`) ||
+      typeof part.count !== 'number' ||
+      !Number.isSafeInteger(part.count) ||
+      part.count < 1 ||
+      parts.has(part.url)
+    )
+      throw new Error('Invalid procedure history part')
+    parts.set(safeDataPath(part.url, 'procedures'), part.count)
+    total += part.count
+  }
+  if (!Number.isSafeInteger(total) || total !== reference.count)
+    throw new Error('Incomplete procedure history')
+  const records: HistoryRecord[] = []
+  for (const [url, count] of parts) {
+    const page = cache?.get(url) ?? (await read(url))
+    if (
+      !object(page) ||
+      page.schema_version !== '1.0' ||
+      page.procedure_id !== signal.procedure_id ||
+      !Array.isArray(page.records) ||
+      page.records.length !== count ||
+      !page.records.every(validHistoryRecord)
+    )
+      throw new Error('Invalid procedure history part')
+    for (const event of page.records) records.push(event)
+    cache?.set(url, page)
+  }
+  return { ...signal, procedure_history: records }
 }
 async function boundedBytes(
   stream: ReadableStream<Uint8Array>,
