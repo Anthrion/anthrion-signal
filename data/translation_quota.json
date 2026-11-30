@@ -194,13 +194,16 @@
       }
     },
     "46344157552-1": {
-      "closed": false,
+      "closed": true,
       "day": "2026-11-29",
       "limits": {
         "gemini-3.1-flash-lite": 75,
         "gemini-3.5-flash-lite": 75
       },
-      "used": {}
+      "started": true,
+      "used": {
+        "gemini-3.5-flash-lite": 43
+      }
     }
   },
   "models": {
@@ -211,7 +214,7 @@
       "days": {
         "2026-11-27": 119,
         "2026-11-28": 240,
-        "2026-11-29": 112
+        "2026-11-29": 37
       },
       "recent": [],
       "usage": {
@@ -222,17 +225,58 @@
     },
     "gemini-3.5-flash-lite": {
       "blocked_reason": "transient",
-      "blocked_until": 1795958530.8319979,
-      "consecutive_errors": 0,
+      "blocked_until": 1796009530.1393225,
+      "consecutive_errors": 1,
       "days": {
         "2026-11-27": 227,
         "2026-11-28": 329,
-        "2026-11-29": 307
+        "2026-11-29": 275
       },
-      "recent": [],
+      "recent": [
+        {
+          "at": 1796009419.4826913,
+          "tokens": 22277
+        },
+        {
+          "at": 1796009419.5860503,
+          "tokens": 15974
+        },
+        {
+          "at": 1796009419.6762528,
+          "tokens": 5689
+        },
+        {
+          "at": 1796009436.1401582,
+          "tokens": 11623
+        },
+        {
+          "at": 1796009436.2394285,
+          "tokens": 3441
+        },
+        {
+          "at": 1796009448.6712465,
+          "tokens": 17831
+        },
+        {
+          "at": 1796009448.75578,
+          "tokens": 5573
+        },
+        {
+          "at": 1796009464.5439434,
+          "tokens": 22195
+        },
+        {
+          "at": 1796009464.6511855,
+          "tokens": 14645
+        },
+        {
+          "at": 1796009464.7438467,
+          "tokens": 4286
+        }
+      ],
       "usage": {
-        "candidatesTokenCount": 34758811,
-        "promptTokenCount": 45209193,
+        "candidatesTokenCount": 34826874,
+        "promptTokenCount": 45299494,
         "thoughtsTokenCount": 0
       }
     }
