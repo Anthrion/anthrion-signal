@@ -1,16 +1,16 @@
 {
   "version": 1,
-  "generation": 602,
+  "generation": 603,
   "data_code": "a4ad0596e46546a920183c4277ab51cb538b4be02bf9aaf4981668723133550c",
-  "sha256": "f4e16e377f17a6e187eb1d502ecbba6500daaba611de5d681b9c509ee7b08c25",
-  "key": "signal-public-v1-f4e16e377f17a6e187eb1d502ecbba6500daaba611de5d681b9c509ee7b08c25-46981750594-1",
-  "public_bytes": 585345881,
-  "public_files": 6706,
-  "inputs": "4998bfa264751cd604a1f992c0db905499b8dfcaae492a6c1e99be3d6098cc6b",
-  "validated_at": "2026-12-02T22:57:14.813980+00:00",
+  "sha256": "dfba57b664a9de147098f80170269e96b08b8cf72af34f4084288a80aa153b8b",
+  "key": "signal-public-v1-dfba57b664a9de147098f80170269e96b08b8cf72af34f4084288a80aa153b8b-47162809750-1",
+  "public_bytes": 581820960,
+  "public_files": 6700,
+  "inputs": "6a58880963f58044e7f5a0511bc0b4cab9eb402d8556b171506df39e04263c5f",
+  "validated_at": "2026-12-03T17:55:59.177948+00:00",
   "signature": {
     "code": "5a7b441b729b0d652b9ead576839f7270b66e8049dbaa521f28f52922319d2a9",
-    "content": "cfd3d4298cc97447c55bfea9509e580a21caf9887fc1edb2c19a8cf32e9a3e97",
+    "content": "18baac2defcb01ea47e11d36721a03bb881fdc4a992b8bb9516fde8c8b0a8150",
     "translations": "8154799946f7d6a0d7dbcbd8e85121b844455ed15dc04f91aacbea69ee943549",
     "health": [
       [
@@ -318,19 +318,19 @@
         "failed"
       ]
     ],
-    "day": "2026-12-02"
+    "day": "2026-12-03"
   },
   "storage": {
     "version": 1,
     "kind": "public",
-    "digest": "f4e16e377f17a6e187eb1d502ecbba6500daaba611de5d681b9c509ee7b08c25",
-    "tag": "signal-data-v1-public-f4e16e377f17a6e187eb1d502ecbba6500daaba611de5d681b9c509ee7b08c25",
-    "release_id": 467006751,
+    "digest": "dfba57b664a9de147098f80170269e96b08b8cf72af34f4084288a80aa153b8b",
+    "tag": "signal-data-v1-public-dfba57b664a9de147098f80170269e96b08b8cf72af34f4084288a80aa153b8b",
+    "release_id": 468135192,
     "assets": [
       {
         "name": "public-data.tar.gz",
-        "bytes": 561845681,
-        "sha256": "f4e16e377f17a6e187eb1d502ecbba6500daaba611de5d681b9c509ee7b08c25"
+        "bytes": 558481162,
+        "sha256": "dfba57b664a9de147098f80170269e96b08b8cf72af34f4084288a80aa153b8b"
       }
     ]
   }
