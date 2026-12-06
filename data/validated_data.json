@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "generation": 614,
+  "generation": 615,
   "data_code": "a4ad0596e46546a920183c4277ab51cb538b4be02bf9aaf4981668723133550c",
-  "sha256": "4d377479bf4c3e69d825bae1b0f440b057a40af5e78965deb5862e3eed3469e1",
-  "key": "signal-public-v1-4d377479bf4c3e69d825bae1b0f440b057a40af5e78965deb5862e3eed3469e1-47560292930-1",
-  "public_bytes": 602626176,
-  "public_files": 6742,
-  "inputs": "8e40bcc0717af12e5289389381929421b3cfa8889ac72607c10b7c07d6a6181d",
-  "validated_at": "2026-12-05T20:24:20.813562+00:00",
+  "sha256": "d3b297d03cef96d6737da68903fb0e80093bfebff28a64d09e098fa3a1630fc2",
+  "key": "signal-public-v1-d3b297d03cef96d6737da68903fb0e80093bfebff28a64d09e098fa3a1630fc2-47585148888-1",
+  "public_bytes": 602609773,
+  "public_files": 6744,
+  "inputs": "0ed1887750b1eae2581b0d2d29a909c1c876a863ad1dac2b7270da9d123dd527",
+  "validated_at": "2026-12-06T00:45:01.556007+00:00",
   "signature": {
     "code": "5a7b441b729b0d652b9ead576839f7270b66e8049dbaa521f28f52922319d2a9",
-    "content": "ba267fa12e6321a89481d1fe08d3964994d4a299377ba602a281fb6c66a92cc4",
-    "translations": "c9071605ffabc92fae0080fcbf30cd3bb9c87826fc03039300b31fbcbaa8de52",
+    "content": "d3c14e38619e4a7437223268ee3a6ddb33e97c4563870edbe1002ca92bda470f",
+    "translations": "cbf9587083a29c93675e8e35fe8df4fe2adc34dcf8b2fb7979e60154f1b99a53",
     "health": [
       [
         "find_tender",
@@ -318,19 +318,19 @@
         "failed"
       ]
     ],
-    "day": "2026-12-05"
+    "day": "2026-12-06"
   },
   "storage": {
     "version": 1,
     "kind": "public",
-    "digest": "4d377479bf4c3e69d825bae1b0f440b057a40af5e78965deb5862e3eed3469e1",
-    "tag": "signal-data-v1-public-4d377479bf4c3e69d825bae1b0f440b057a40af5e78965deb5862e3eed3469e1",
-    "release_id": 470632977,
+    "digest": "d3b297d03cef96d6737da68903fb0e80093bfebff28a64d09e098fa3a1630fc2",
+    "tag": "signal-data-v1-public-d3b297d03cef96d6737da68903fb0e80093bfebff28a64d09e098fa3a1630fc2",
+    "release_id": 470779815,
     "assets": [
       {
         "name": "public-data.tar.gz",
-        "bytes": 578452362,
-        "sha256": "4d377479bf4c3e69d825bae1b0f440b057a40af5e78965deb5862e3eed3469e1"
+        "bytes": 578443668,
+        "sha256": "d3b297d03cef96d6737da68903fb0e80093bfebff28a64d09e098fa3a1630fc2"
       }
     ]
   }
