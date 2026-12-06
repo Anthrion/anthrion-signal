@@ -1,7 +1,7 @@
 {
   "code": "5a7b441b729b0d652b9ead576839f7270b66e8049dbaa521f28f52922319d2a9",
-  "content": "559cf6a83216b9c8f9a2e29108308d4ff1e71dc72d5f5f16ee2c484fc84d25b0",
-  "translations": "53b3f5112e2e2b174b727a855cb3b1d822f13ab6191ddcefe58a010caebbd318",
+  "content": "5d9f0a31f1813289ed7b8623ad57110619f53c094b1b27ea0528d495a9e3922f",
+  "translations": "59618303ffc0b4fc48d432170dbf0af062a75c5ef09d74b30b5c2f77fb36df55",
   "health": [
     [
       "find_tender",
@@ -289,7 +289,7 @@
     ],
     [
       "caribbean_cdb",
-      "healthy"
+      "failed"
     ],
     [
       "caribbean_worldbank",
@@ -305,7 +305,7 @@
     ],
     [
       "lc_finance",
-      "partial"
+      "failed"
     ]
   ],
   "day": "2026-12-06"
