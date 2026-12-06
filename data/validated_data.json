@@ -1,16 +1,16 @@
 {
   "version": 1,
-  "generation": 620,
+  "generation": 621,
   "data_code": "a4ad0596e46546a920183c4277ab51cb538b4be02bf9aaf4981668723133550c",
-  "sha256": "2f3fe2ca589b67df01a02d9819b9c4caf26c85d5a1b754317c2ee8f4399ddeae",
-  "key": "signal-public-v1-2f3fe2ca589b67df01a02d9819b9c4caf26c85d5a1b754317c2ee8f4399ddeae-47684444057-1",
-  "public_bytes": 609300404,
+  "sha256": "9ad99dc497744a2a6ff152efea58f4882be31036615c37cb3dbef5932872ebd4",
+  "key": "signal-public-v1-9ad99dc497744a2a6ff152efea58f4882be31036615c37cb3dbef5932872ebd4-47712812236-1",
+  "public_bytes": 609385655,
   "public_files": 6756,
-  "inputs": "d766174b78104e26647d1721b3e6e2940ed13954aa9e010cbfe0a6c61702a533",
-  "validated_at": "2026-12-06T19:22:12.283536+00:00",
+  "inputs": "32782e1fb8ee68a0767e146c360308f6175ba0c6320e701e66761245e34928eb",
+  "validated_at": "2026-12-06T23:33:29.517694+00:00",
   "signature": {
     "code": "5a7b441b729b0d652b9ead576839f7270b66e8049dbaa521f28f52922319d2a9",
-    "content": "5d9f0a31f1813289ed7b8623ad57110619f53c094b1b27ea0528d495a9e3922f",
+    "content": "8c0087bb1eb689bb4dcb16bf5d434bc09486602c7285b0926e199a3cde329baf",
     "translations": "59618303ffc0b4fc48d432170dbf0af062a75c5ef09d74b30b5c2f77fb36df55",
     "health": [
       [
@@ -323,14 +323,14 @@
   "storage": {
     "version": 1,
     "kind": "public",
-    "digest": "2f3fe2ca589b67df01a02d9819b9c4caf26c85d5a1b754317c2ee8f4399ddeae",
-    "tag": "signal-data-v1-public-2f3fe2ca589b67df01a02d9819b9c4caf26c85d5a1b754317c2ee8f4399ddeae",
-    "release_id": 471468851,
+    "digest": "9ad99dc497744a2a6ff152efea58f4882be31036615c37cb3dbef5932872ebd4",
+    "tag": "signal-data-v1-public-9ad99dc497744a2a6ff152efea58f4882be31036615c37cb3dbef5932872ebd4",
+    "release_id": 471630803,
     "assets": [
       {
         "name": "public-data.tar.gz",
-        "bytes": 584881406,
-        "sha256": "2f3fe2ca589b67df01a02d9819b9c4caf26c85d5a1b754317c2ee8f4399ddeae"
+        "bytes": 584965614,
+        "sha256": "9ad99dc497744a2a6ff152efea58f4882be31036615c37cb3dbef5932872ebd4"
       }
     ]
   }
