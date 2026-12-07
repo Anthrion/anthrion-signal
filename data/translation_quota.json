@@ -182,13 +182,17 @@
       }
     },
     "47747210590-1": {
-      "closed": false,
+      "closed": true,
       "day": "2026-12-06",
       "limits": {
         "gemini-3.1-flash-lite": 75,
         "gemini-3.5-flash-lite": 75
       },
-      "used": {}
+      "started": true,
+      "used": {
+        "gemini-3.1-flash-lite": 74,
+        "gemini-3.5-flash-lite": 74
+      }
     }
   },
   "models": {
@@ -199,28 +203,81 @@
       "days": {
         "2026-12-04": 109,
         "2026-12-05": 268,
-        "2026-12-06": 247
+        "2026-12-06": 246
       },
-      "recent": [],
+      "recent": [
+        {
+          "at": 1796617628.2686582,
+          "tokens": 16312
+        },
+        {
+          "at": 1796617628.3513834,
+          "tokens": 10717
+        },
+        {
+          "at": 1796617628.4703636,
+          "tokens": 3865
+        },
+        {
+          "at": 1796617640.44037,
+          "tokens": 10915
+        },
+        {
+          "at": 1796617640.5428343,
+          "tokens": 4290
+        },
+        {
+          "at": 1796617653.8410575,
+          "tokens": 6242
+        },
+        {
+          "at": 1796617654.0584073,
+          "tokens": 1459
+        },
+        {
+          "at": 1796617665.4359787,
+          "tokens": 8327
+        },
+        {
+          "at": 1796617665.5515876,
+          "tokens": 2204
+        },
+        {
+          "at": 1796617674.4645755,
+          "tokens": 11508
+        },
+        {
+          "at": 1796617674.5651686,
+          "tokens": 3535
+        },
+        {
+          "at": 1796617686.2155604,
+          "tokens": 20548
+        },
+        {
+          "at": 1796617689.0661511,
+          "tokens": 20548
+        }
+      ],
       "usage": {
-        "candidatesTokenCount": 20305016,
-        "promptTokenCount": 26538919,
+        "candidatesTokenCount": 20363899,
+        "promptTokenCount": 26622667,
         "thoughtsTokenCount": 0
       }
     },
     "gemini-3.5-flash-lite": {
       "blocked_reason": "transient",
-      "blocked_until": 1796598531.1544235,
+      "blocked_until": 1796617467.7737718,
       "consecutive_errors": 0,
       "days": {
         "2026-12-04": 91,
         "2026-12-05": 374,
-        "2026-12-06": 284
+        "2026-12-06": 283
       },
       "recent": [],
       "usage": {
-        "candidatesTokenCount": 36065154,
-        "promptTokenCount": 46883654,
+        "candidatesTokenCount": 36146887,
+        "promptTokenCount": 46999277,
         "thoughtsTokenCount": 0
       }
     }
