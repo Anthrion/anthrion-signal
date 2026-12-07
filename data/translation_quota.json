@@ -167,6 +167,15 @@
         "gemini-3.1-flash-lite": 8,
         "gemini-3.5-flash-lite": 10
       }
+    },
+    "47943865243-1": {
+      "closed": false,
+      "day": "2026-12-07",
+      "limits": {
+        "gemini-3.1-flash-lite": 75,
+        "gemini-3.5-flash-lite": 75
+      },
+      "used": {}
     }
   },
   "models": {
@@ -177,18 +186,9 @@
       "days": {
         "2026-12-05": 268,
         "2026-12-06": 246,
-        "2026-12-07": 20
+        "2026-12-07": 95
       },
-      "recent": [
-        {
-          "at": 1796658787.5910792,
-          "tokens": 23154
-        },
-        {
-          "at": 1796658787.676674,
-          "tokens": 6074
-        }
-      ],
+      "recent": [],
       "usage": {
         "candidatesTokenCount": 20378204,
         "promptTokenCount": 26642414,
@@ -202,18 +202,9 @@
       "days": {
         "2026-12-05": 374,
         "2026-12-06": 283,
-        "2026-12-07": 51
+        "2026-12-07": 126
       },
-      "recent": [
-        {
-          "at": 1796658780.1689153,
-          "tokens": 23154
-        },
-        {
-          "at": 1796658780.311534,
-          "tokens": 6074
-        }
-      ],
+      "recent": [],
       "usage": {
         "candidatesTokenCount": 36191756,
         "promptTokenCount": 47059645,
