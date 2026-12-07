@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "generation": 623,
+  "generation": 624,
   "data_code": "a4ad0596e46546a920183c4277ab51cb538b4be02bf9aaf4981668723133550c",
-  "sha256": "39afbd50970823a48f1658a1aa230b8d2fc892d4521464d19438b77098ec7c18",
-  "key": "signal-public-v1-39afbd50970823a48f1658a1aa230b8d2fc892d4521464d19438b77098ec7c18-47747210590-1",
-  "public_bytes": 611414995,
-  "public_files": 6767,
-  "inputs": "c4edb4d84b6a5b5b61d32058d8616ca4697950d73e1a1c8f75b69fa42f014777",
-  "validated_at": "2026-12-07T04:43:20.805234+00:00",
+  "sha256": "5a7e65e40bc3c482ada56df5be92c478bd7871426d4861ecfd5d057aa84860d7",
+  "key": "signal-public-v1-5a7e65e40bc3c482ada56df5be92c478bd7871426d4861ecfd5d057aa84860d7-47786121154-1",
+  "public_bytes": 611232526,
+  "public_files": 6766,
+  "inputs": "4bacb22a7b1fbe1c4d64e43a4f270716488ddd8a4f725f30f09cef0cccea76d2",
+  "validated_at": "2026-12-07T09:56:17.862342+00:00",
   "signature": {
     "code": "5a7b441b729b0d652b9ead576839f7270b66e8049dbaa521f28f52922319d2a9",
-    "content": "8fb30000e64899522f61ef48fe4fb87e987db9d6322a03ee9ebb0a9fd8eabe3c",
-    "translations": "c1d434e9398f8874d2a5cedef0635295f335900bd239c3e98df71f99d30339ec",
+    "content": "99b7884c81780e8259f78f4145d9055db802e9c8125be9a57da9e86dfc63b9b9",
+    "translations": "08d187face02bff258bf1b92a92f70f142c6cd9d367ca069ece70af552fa2e02",
     "health": [
       [
         "find_tender",
@@ -55,7 +55,7 @@
       ],
       [
         "spain",
-        "partial"
+        "failed"
       ],
       [
         "nyc_city_record",
@@ -323,14 +323,14 @@
   "storage": {
     "version": 1,
     "kind": "public",
-    "digest": "39afbd50970823a48f1658a1aa230b8d2fc892d4521464d19438b77098ec7c18",
-    "tag": "signal-data-v1-public-39afbd50970823a48f1658a1aa230b8d2fc892d4521464d19438b77098ec7c18",
-    "release_id": 471821936,
+    "digest": "5a7e65e40bc3c482ada56df5be92c478bd7871426d4861ecfd5d057aa84860d7",
+    "tag": "signal-data-v1-public-5a7e65e40bc3c482ada56df5be92c478bd7871426d4861ecfd5d057aa84860d7",
+    "release_id": 472090989,
     "assets": [
       {
         "name": "public-data.tar.gz",
-        "bytes": 586928411,
-        "sha256": "39afbd50970823a48f1658a1aa230b8d2fc892d4521464d19438b77098ec7c18"
+        "bytes": 586747929,
+        "sha256": "5a7e65e40bc3c482ada56df5be92c478bd7871426d4861ecfd5d057aa84860d7"
       }
     ]
   }
