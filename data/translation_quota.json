@@ -1,57 +1,5 @@
 {
   "allocations": {
-    "48021640353-1": {
-      "closed": true,
-      "day": "2026-12-08",
-      "limits": {
-        "gemini-3.1-flash-lite": 75,
-        "gemini-3.5-flash-lite": 75
-      },
-      "started": true,
-      "used": {
-        "gemini-3.1-flash-lite": 23,
-        "gemini-3.5-flash-lite": 12
-      }
-    },
-    "48107017688-1": {
-      "closed": true,
-      "day": "2026-12-08",
-      "limits": {
-        "gemini-3.1-flash-lite": 75,
-        "gemini-3.5-flash-lite": 75
-      },
-      "started": true,
-      "used": {
-        "gemini-3.1-flash-lite": 21,
-        "gemini-3.5-flash-lite": 8
-      }
-    },
-    "48159498408-1": {
-      "closed": true,
-      "day": "2026-12-08",
-      "limits": {
-        "gemini-3.1-flash-lite": 75,
-        "gemini-3.5-flash-lite": 75
-      },
-      "started": true,
-      "used": {
-        "gemini-3.1-flash-lite": 13,
-        "gemini-3.5-flash-lite": 28
-      }
-    },
-    "48242033652-1": {
-      "closed": true,
-      "day": "2026-12-08",
-      "limits": {
-        "gemini-3.1-flash-lite": 75,
-        "gemini-3.5-flash-lite": 75
-      },
-      "started": true,
-      "used": {
-        "gemini-3.1-flash-lite": 14,
-        "gemini-3.5-flash-lite": 21
-      }
-    },
     "48327083139-1": {
       "closed": true,
       "day": "2026-12-09",
@@ -105,30 +53,42 @@
       }
     },
     "48775911188-1": {
-      "closed": false,
+      "closed": true,
       "day": "2026-12-11",
       "limits": {
         "gemini-3.1-flash-lite": 75,
         "gemini-3.5-flash-lite": 75
       },
-      "used": {}
+      "started": true,
+      "used": {
+        "gemini-3.1-flash-lite": 16,
+        "gemini-3.5-flash-lite": 75
+      }
     }
   },
   "models": {
     "gemini-3.1-flash-lite": {
       "blocked_reason": "transient",
-      "blocked_until": 1796899785.0621617,
-      "consecutive_errors": 0,
+      "blocked_until": 1796990922.0428631,
+      "consecutive_errors": 2,
       "days": {
-        "2026-12-08": 71,
         "2026-12-09": 62,
         "2026-12-10": 68,
-        "2026-12-11": 75
+        "2026-12-11": 16
       },
-      "recent": [],
+      "recent": [
+        {
+          "at": 1796990763.2423813,
+          "tokens": 19291
+        },
+        {
+          "at": 1796990763.3096557,
+          "tokens": 6282
+        }
+      ],
       "usage": {
-        "candidatesTokenCount": 20650743,
-        "promptTokenCount": 27000813,
+        "candidatesTokenCount": 20664930,
+        "promptTokenCount": 27018748,
         "thoughtsTokenCount": 0
       }
     },
@@ -137,15 +97,14 @@
       "blocked_until": 1796899783.7991614,
       "consecutive_errors": 0,
       "days": {
-        "2026-12-08": 69,
         "2026-12-09": 40,
         "2026-12-10": 80,
         "2026-12-11": 75
       },
       "recent": [],
       "usage": {
-        "candidatesTokenCount": 36465606,
-        "promptTokenCount": 47415334,
+        "candidatesTokenCount": 36570817,
+        "promptTokenCount": 47552090,
         "thoughtsTokenCount": 0
       }
     }
