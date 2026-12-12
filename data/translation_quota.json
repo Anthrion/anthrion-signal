@@ -66,13 +66,17 @@
       }
     },
     "49031380315-1": {
-      "closed": false,
+      "closed": true,
       "day": "2026-12-12",
       "limits": {
         "gemini-3.1-flash-lite": 75,
         "gemini-3.5-flash-lite": 75
       },
-      "used": {}
+      "started": true,
+      "used": {
+        "gemini-3.1-flash-lite": 64,
+        "gemini-3.5-flash-lite": 74
+      }
     }
   },
   "models": {
@@ -83,28 +87,73 @@
       "days": {
         "2026-12-10": 68,
         "2026-12-11": 18,
-        "2026-12-12": 82
+        "2026-12-12": 71
       },
-      "recent": [],
+      "recent": [
+        {
+          "at": 1797113928.46575,
+          "tokens": 19983
+        },
+        {
+          "at": 1797113930.2786326,
+          "tokens": 19983
+        },
+        {
+          "at": 1797113930.3666532,
+          "tokens": 19983
+        },
+        {
+          "at": 1797113942.1706705,
+          "tokens": 19983
+        },
+        {
+          "at": 1797113942.2439346,
+          "tokens": 14377
+        },
+        {
+          "at": 1797113942.2944484,
+          "tokens": 5545
+        },
+        {
+          "at": 1797113957.7093766,
+          "tokens": 10926
+        },
+        {
+          "at": 1797113957.7684658,
+          "tokens": 4604
+        },
+        {
+          "at": 1797113971.9301133,
+          "tokens": 19983
+        },
+        {
+          "at": 1797113972.0009875,
+          "tokens": 14377
+        },
+        {
+          "at": 1797113972.0484555,
+          "tokens": 5545
+        }
+      ],
       "usage": {
-        "candidatesTokenCount": 20678511,
-        "promptTokenCount": 27036153,
+        "candidatesTokenCount": 20757992,
+        "promptTokenCount": 27139449,
         "thoughtsTokenCount": 0
       }
     },
     "gemini-3.5-flash-lite": {
       "blocked_reason": "transient",
       "blocked_until": 1797077348.6163447,
-      "consecutive_errors": 1,
+      "consecutive_errors": 0,
       "days": {
         "2026-12-10": 80,
         "2026-12-11": 111,
-        "2026-12-12": 110
+        "2026-12-12": 109
       },
       "recent": [],
       "usage": {
-        "candidatesTokenCount": 36674627,
-        "promptTokenCount": 47685636,
+        "candidatesTokenCount": 36787485,
+        "promptTokenCount": 47827461,
         "thoughtsTokenCount": 0
       }
     }
