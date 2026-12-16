@@ -1,31 +1,5 @@
 {
   "allocations": {
-    "49093282001-1": {
-      "closed": true,
-      "day": "2026-12-13",
-      "limits": {
-        "gemini-3.1-flash-lite": 75,
-        "gemini-3.5-flash-lite": 75
-      },
-      "started": true,
-      "used": {
-        "gemini-3.1-flash-lite": 74,
-        "gemini-3.5-flash-lite": 14
-      }
-    },
-    "49147472781-1": {
-      "closed": true,
-      "day": "2026-12-13",
-      "limits": {
-        "gemini-3.1-flash-lite": 75,
-        "gemini-3.5-flash-lite": 75
-      },
-      "started": true,
-      "used": {
-        "gemini-3.1-flash-lite": 23,
-        "gemini-3.5-flash-lite": 31
-      }
-    },
     "49243003103-1": {
       "closed": true,
       "day": "2026-12-14",
@@ -79,42 +53,53 @@
       }
     },
     "49801417094-1": {
-      "closed": false,
+      "closed": true,
       "day": "2026-12-16",
       "limits": {
         "gemini-3.1-flash-lite": 75,
         "gemini-3.5-flash-lite": 75
       },
-      "used": {}
+      "started": true,
+      "used": {
+        "gemini-3.1-flash-lite": 36,
+        "gemini-3.5-flash-lite": 6
+      }
     }
   },
   "models": {
     "gemini-3.1-flash-lite": {
       "blocked_reason": "transient",
       "blocked_until": 1797402690.8501484,
-      "consecutive_errors": 1,
+      "consecutive_errors": 0,
       "days": {
-        "2026-12-13": 97,
         "2026-12-14": 82,
         "2026-12-15": 122,
-        "2026-12-16": 75
+        "2026-12-16": 36
       },
-      "recent": [],
+      "recent": [
+        {
+          "at": 1797427907.744918,
+          "tokens": 19182
+        },
+        {
+          "at": 1797427907.9475846,
+          "tokens": 5161
+        }
+      ],
       "usage": {
-        "candidatesTokenCount": 21141182,
-        "promptTokenCount": 27642499,
+        "candidatesTokenCount": 21194640,
+        "promptTokenCount": 27708406,
         "thoughtsTokenCount": 0
       }
     },
     "gemini-3.5-flash-lite": {
       "blocked_reason": "transient",
-      "blocked_until": 1797402504.0275524,
-      "consecutive_errors": 0,
+      "blocked_until": 1797428122.2447739,
+      "consecutive_errors": 3,
       "days": {
-        "2026-12-13": 45,
         "2026-12-14": 41,
         "2026-12-15": 87,
-        "2026-12-16": 75
+        "2026-12-16": 6
       },
       "recent": [],
       "usage": {
