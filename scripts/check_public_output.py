@@ -10,7 +10,7 @@ from urllib.parse import urlparse
 from anthrion_signal.models import Dataset, Signal
 from anthrion_signal.discovery import is_public_award
 from anthrion_signal.markets import MARKETS
-from anthrion_signal.public_context import PUBLIC_EXCLUDE
+from anthrion_signal.public_context import PUBLIC_EXCLUDE, is_contact_website
 from anthrion_signal.public_feed import current_summary, ranking_evidence, search_text
 from anthrion_signal.public_compression import decode_public_bytes
 from anthrion_signal.public_snapshot import PATHS, procedure_parts, procedure_records, read_public_shard
@@ -20,13 +20,24 @@ from anthrion_signal.utils import clean, digest, retained_path
 SECRETS = re.compile(r"AIza[0-9A-Za-z_-]{30,}|gh[pousr]_[A-Za-z0-9_]{20,}|-----BEGIN .*PRIVATE KEY-----")
 
 
-def public_links(value, key=""):
+def public_links(value, key="", parent=""):
     if isinstance(value, dict):
-        for field, item in value.items():
-            public_links(item, field)
+        try:
+            for field, item in value.items():
+                public_links(item, field, key)
+        except ValueError as exc:
+            # Identify the offending notice without logging untrusted URLs or contact data.
+            ident = value.get("id") or value.get("signal_id")
+            if isinstance(ident, str) and re.fullmatch(r"sig_[0-9a-f]{20}(?:_renewal)?", ident):
+                raise ValueError(f"{exc} on {ident}") from None
+            raise
     elif isinstance(value, list):
         for item in value:
-            public_links(item, key)
+            public_links(item, key, parent)
+    elif parent == "contacts" and key in {"url", "website"}:
+        # A data shard reference is never a contact website.
+        if not is_contact_website(value):
+            raise ValueError(f"Unsafe link detected in public output at contacts.{key}")
     elif isinstance(value, str) and value and (key.endswith("url") or key in {"source_urls", "website"}):
         if key == "url" and PATHS.fullmatch(value):
             return
@@ -36,7 +47,10 @@ def public_links(value, key=""):
                 return
         except ValueError:
             pass
-        raise ValueError("Unsafe link detected in public output")
+        field = key if key in {"url", "website", "source_url", "source_urls", "primary_source_url"} else "URL"
+        if parent in {"contacts", "documents", "provenance", "changes", "lots", "deadlines", "winners"}:
+            field = f"{parent}.{field}"
+        raise ValueError(f"Unsafe link detected in public output at {field}")
 
 
 def evidence_checked(item, translation):

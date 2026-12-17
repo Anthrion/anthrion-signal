@@ -7,7 +7,36 @@ import pytest
 from anthrion_signal.public_context import public_signal
 from anthrion_signal.utils import digest
 
-evidence_checked = runpy.run_path(str(Path(__file__).resolve().parents[2] / "scripts/check_public_output.py"))["evidence_checked"]
+checks = runpy.run_path(str(Path(__file__).resolve().parents[2] / "scripts/check_public_output.py"))
+evidence_checked = checks["evidence_checked"]
+public_links = checks["public_links"]
+
+
+@pytest.mark.parametrize("invalid", [
+    "office@example.org", "www.example.org", "//example.org", "mailto:office@example.org",
+    "javascript:alert(1)", "https://user:pass@example.org", "https://[broken", "https://example.org:99999",
+    "https://example.\norg", "https://example.org\\other", "records/test-0123456789abcdef.json.gz",
+])
+def test_public_contact_keeps_source_and_valid_sites_without_guessing_or_leaking_bad_links(signal, invalid):
+    contact = {"name": "Office", "email": "info@example.org", "source_url": signal.primary_source_url}
+    valid = {**contact, "url": "https://example.org/Buyer?x=1&y=2#Office", "website": "http://example.org/"}
+    signal.contacts = [{**contact, "url": invalid, "website": invalid}, valid]
+    published = public_signal(signal)
+    assert published["contacts"] == [contact, valid]
+    assert signal.contacts[0] == {**contact, "url": invalid, "website": invalid}
+    public_links(published)
+
+    # Even a correctly hashed shard must fail if the unsafe field is put back.
+    published["contacts"][0]["url"] = invalid
+    with pytest.raises(ValueError, match=r"Unsafe link.*contacts\.url") as error:
+        public_links({"records": {signal.id: {"signal": published}}})
+    assert signal.id in str(error.value) and invalid not in str(error.value)
+
+
+def test_invalid_contact_provenance_still_prevents_publication(signal):
+    signal.contacts = [{"name": "Office", "url": "not a website", "source_url": "javascript:invalid"}]
+    with pytest.raises(ValueError, match=r"Unsafe link.*contacts\.source_url"):
+        public_links(public_signal(signal))
 
 
 @pytest.mark.parametrize("translated", [False, True])

@@ -220,6 +220,9 @@ def test_linked_history_gets_full_details_without_becoming_a_live_lead(tmp_path,
     from anthrion_signal.public_feed import record_file
     signal.buyer_name = "Council history fixture"
     earlier = signal.model_copy(deep=True, update={"id": "history-old", "title": "Park grounds maintenance", "description": "Complete grounds maintenance specification.", "status": "complete"})
+    # A new lead can make a years-old contact visible for the first time.
+    contact = {"email": "office@example.org", "name": "Buyer", "source_url": earlier.primary_source_url}
+    earlier.contacts = [{**contact, "url": "other@example.org"}]
     unrelated = earlier.model_copy(deep=True, update={"id": "unlinked-old", "buyer_name": "Separate authority", "buyer_id": None, "buyer_identifiers": [], "ocid": "separate", "procedure_id": None, "procedure_identifiers": []})
     data = make_feed(tmp_path, signal, config)
     records = {}
@@ -231,6 +234,8 @@ def test_linked_history_gets_full_details_without_becoming_a_live_lead(tmp_path,
     root = tmp_path / "app/public/data"
     detail = json.loads(gzip.decompress((root / records[earlier.id]["url"]).read_bytes()))["records"][earlier.id]
     assert detail["signal"]["description"] == earlier.description
+    assert detail["signal"]["contacts"] == [contact]
+    assert earlier.contacts[0]["url"] == "other@example.org"
     current = read_json(root / data.current_feed["markets"]["GB"]["url"], {})
     assert [s["id"] for s in current["signals"]] == [signal.id]
     checker = runpy.run_path(str(Path(__file__).resolve().parents[2] / "scripts/check_public_output.py"))["check_public_output"]
