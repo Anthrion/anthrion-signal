@@ -5,6 +5,7 @@ only grouped verbatim within a source; cross-source identities require identifie
 """
 import re
 from html import unescape
+from urllib.parse import urlsplit
 
 from .capability_matching import source_occurrences
 from .models import Amount, Deadline
@@ -212,12 +213,31 @@ def participation_requirements(signal, translation=None):
     return requirements
 
 
+def is_contact_website(value):
+    """Optional publisher text is only a link if it is already a complete web URL."""
+    if not isinstance(value, str) or re.search(r"[\s\\\x00-\x1f\x7f]", value):
+        return False
+    try:
+        link = urlsplit(value)
+        return (link.scheme in {"http", "https"} and bool(link.hostname)
+                and link.username is None and link.password is None and link.port != 0)
+    except ValueError:
+        return False
+
+
 def public_signal(signal, translation=None, *, include_procedure_history=True):
     enrich_signal(signal)
     exclude = PUBLIC_EXCLUDE | ({"buyer_history"} if signal.buyer_history_ref else set())
     if not include_procedure_history:
         exclude.add("procedure_history")
     result = signal.model_dump(exclude=exclude)
+    # World Bank contact_web_url can contain an email, bare domain or free text.
+    # Filter only optional websites on the public copy, including linked history.
+    # Retain the original contact and always validate the notice's source_url.
+    for contact in result["contacts"]:
+        for field in ("url", "website"):
+            if field in contact and not is_contact_website(contact[field]):
+                del contact[field]
     if signal.buyer_history_ref:
         result["buyer_history"] = []
     if not include_procedure_history:
