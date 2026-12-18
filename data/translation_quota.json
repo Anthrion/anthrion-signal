@@ -1,31 +1,5 @@
 {
   "allocations": {
-    "49541095337-1": {
-      "closed": true,
-      "day": "2026-12-15",
-      "limits": {
-        "gemini-3.1-flash-lite": 75,
-        "gemini-3.5-flash-lite": 75
-      },
-      "started": true,
-      "used": {
-        "gemini-3.1-flash-lite": 74,
-        "gemini-3.5-flash-lite": 12
-      }
-    },
-    "49731862256-1": {
-      "closed": true,
-      "day": "2026-12-15",
-      "limits": {
-        "gemini-3.1-flash-lite": 75,
-        "gemini-3.5-flash-lite": 75
-      },
-      "started": true,
-      "used": {
-        "gemini-3.1-flash-lite": 48,
-        "gemini-3.5-flash-lite": 75
-      }
-    },
     "49801417094-1": {
       "closed": true,
       "day": "2026-12-16",
@@ -213,7 +187,6 @@
       "blocked_until": 1797531579.8796453,
       "consecutive_errors": 0,
       "days": {
-        "2026-12-15": 122,
         "2026-12-16": 226,
         "2026-12-17": 412
       },
@@ -258,7 +231,6 @@
       "blocked_until": 1797580863.8360655,
       "consecutive_errors": 3,
       "days": {
-        "2026-12-15": 87,
         "2026-12-16": 14,
         "2026-12-17": 220
       },
