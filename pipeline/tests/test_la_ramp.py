@@ -20,14 +20,20 @@ def row(ident="228705", **changes):
             "url": {"url": "https://www.rampla.org/s/opportunity-details?id=" + ident}, **changes}
 
 
-def transport(rows, revision, *, count=None, changed=False):
+def transport(rows, revision, *, count=None, changed=False, aggregate=None, changed_after_count=False):
     checks = 0
     def handler(request):
         nonlocal checks
         if "/api/views/" in request.url.path:
             checks += 1
-            return httpx.Response(200, json={"rowsUpdatedAt": revision + int(changed and checks > 1),
+            moved = (changed and checks > 1) or (changed_after_count and checks > 2)
+            return httpx.Response(200, json={"rowsUpdatedAt": revision + int(moved),
                 "columns": [{"fieldName": "rampid", "cachedContents": {"count": str(len(rows) if count is None else count)}}]})
+        if request.url.params.get("$select", "").startswith("count("):
+            assert dict(request.url.params) == {
+                "$select": "count(*) as total, count(rampid) as with_id, count(distinct rampid) as identifiers"
+            }
+            return httpx.Response(200, json=aggregate if aggregate is not None else [])
         return httpx.Response(200, json=rows)
     return Http(transport=httpx.MockTransport(handler), sleeper=lambda _: None)
 
@@ -54,6 +60,38 @@ def test_incomplete_or_moving_snapshot_cannot_remove_previous_records(config, no
     result = collect(config, now, [row()], state, **options)
     assert not result.complete and not result.records
     assert result.state == untouched and state == untouched
+
+
+def test_lagging_column_statistics_require_a_stable_verified_live_count(config, now):
+    rows = [row(str(i)) for i in range(185)]
+    aggregate = [{"total": "185", "with_id": "185", "identifiers": "185"}]
+    state = {"open_rows": {"999": row("999")}}
+    result = collect(config, now, rows, state, count=189, aggregate=aggregate)
+    assert result.complete and result.pages == 5 and len(result.records) == 185
+    # A verified absence still needs a second independent revision to close anything.
+    assert result.state["missing"] == {"999": int(now.timestamp())}
+    assert result.state["open_rows"]["999"] == row("999")
+
+
+@pytest.mark.parametrize(("aggregate", "changed_after_count"), [
+    ([{"total": "2", "with_id": "2", "identifiers": "2"}], False),
+    ([{"total": "1", "with_id": "0", "identifiers": "1"}], False),
+    ([{"total": "1", "with_id": "1", "identifiers": "0"}], False),
+    ([{"total": "1"}], False),
+    ([{"total": "1", "with_id": "1", "identifiers": "1"}], True),
+])
+def test_inconclusive_live_count_preserves_previous_snapshot(config, now, aggregate, changed_after_count):
+    state = {"open_rows": {"999": row("999")}, "missing": {"999": 1}}
+    untouched = copy.deepcopy(state)
+    result = collect(config, now, [row()], state, count=2, aggregate=aggregate, changed_after_count=changed_after_count)
+    assert not result.complete and not result.records
+    assert result.state == untouched and state == untouched
+
+
+def test_count_verification_cannot_exceed_the_source_budget(config, now):
+    config["runtime"]["max_pages"] = 4
+    result = collect(config, now, [row()], count=2)
+    assert not result.complete and not result.records and result.pages == 3
 
 
 def test_removal_needs_two_independent_revisions_and_reappearance_reopens(config, now):
