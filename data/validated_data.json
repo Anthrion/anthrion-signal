@@ -1,16 +1,16 @@
 {
   "version": 1,
-  "generation": 690,
+  "generation": 691,
   "data_code": "56ed6cba942b20f5921899b5bdd1f1c1b69e15f5a009e9e76f71f77cb2427ef6",
-  "sha256": "03dc7069b212641d9b2861f4dbe589e589de03de642e6867053adf2415052d20",
-  "key": "signal-public-v1-03dc7069b212641d9b2861f4dbe589e589de03de642e6867053adf2415052d20-50660060082-1",
-  "public_bytes": 664852646,
-  "public_files": 6931,
-  "inputs": "98104ef68b33c131de50d09598566e9e2fd059f531250a4394fd24c0e282797c",
-  "validated_at": "2026-12-20T18:55:36.334835+00:00",
+  "sha256": "5b4903cfc15b03899c8186ccf37d5e755f915fd62e2bc40a375c98621ee0ee11",
+  "key": "signal-public-v1-5b4903cfc15b03899c8186ccf37d5e755f915fd62e2bc40a375c98621ee0ee11-50668131401-1",
+  "public_bytes": 664935868,
+  "public_files": 6934,
+  "inputs": "7982d39666816015ef3653d52ff7cdc31aef5dd3a99723ca69ba9d623626f419",
+  "validated_at": "2026-12-20T19:59:10.158882+00:00",
   "signature": {
     "code": "bee9579d7c99e3187ae67868f1e1168d7e9ae4cb73b89fdc7bdc0e8fd16906a3",
-    "content": "bfc1866e9d72036795f583c16c3c56ee38b2225390f380fb884b07d4e17bdcb3",
+    "content": "cd473e7fed2e890594e4df85810171d51466d8beda597fa59fd2109564c53e9c",
     "translations": "4ec914e91e9a35bfd841cd9a869a72e1cc39d1ebf3b348697ec1a879175befc0",
     "health": [
       [
@@ -323,14 +323,14 @@
   "storage": {
     "version": 1,
     "kind": "public",
-    "digest": "03dc7069b212641d9b2861f4dbe589e589de03de642e6867053adf2415052d20",
-    "tag": "signal-data-v1-public-03dc7069b212641d9b2861f4dbe589e589de03de642e6867053adf2415052d20",
-    "release_id": 490309982,
+    "digest": "5b4903cfc15b03899c8186ccf37d5e755f915fd62e2bc40a375c98621ee0ee11",
+    "tag": "signal-data-v1-public-5b4903cfc15b03899c8186ccf37d5e755f915fd62e2bc40a375c98621ee0ee11",
+    "release_id": 490357641,
     "assets": [
       {
         "name": "public-data.tar.gz",
-        "bytes": 638112854,
-        "sha256": "03dc7069b212641d9b2861f4dbe589e589de03de642e6867053adf2415052d20"
+        "bytes": 638199625,
+        "sha256": "5b4903cfc15b03899c8186ccf37d5e755f915fd62e2bc40a375c98621ee0ee11"
       }
     ]
   }
