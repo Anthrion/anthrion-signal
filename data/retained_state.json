@@ -3,36 +3,6 @@
     "records": {
       "version": 1,
       "kind": "records",
-      "digest": "fa58a584b41439de6ce3d226246664d4159857f9da5561df37bb166c07e5749a",
-      "tag": "signal-data-v1-records-fa58a584b41439de6ce3d226246664d4159857f9da5561df37bb166c07e5749a",
-      "release_id": 489633112,
-      "assets": [
-        {
-          "name": "records-000.tar",
-          "bytes": 943984640,
-          "sha256": "2e232b1c2b9a94f630b55042af1ee99e8019a7b972fd47e103d7005f506dd99b"
-        }
-      ]
-    },
-    "translations": {
-      "version": 1,
-      "kind": "translations",
-      "digest": "99981af65b426d3c5157217d767cab692aa26ae4153c30b1d8ad7a8418e4c48f",
-      "tag": "signal-data-v1-translations-99981af65b426d3c5157217d767cab692aa26ae4153c30b1d8ad7a8418e4c48f",
-      "release_id": 489645848,
-      "assets": [
-        {
-          "name": "translations-000.tar",
-          "bytes": 77168640,
-          "sha256": "9d814c713f441fad5e2c90d1f5b288f6bbec6ed52ac661682e40ef70125f8d86"
-        }
-      ]
-    }
-  },
-  "components": {
-    "records": {
-      "version": 1,
-      "kind": "records",
       "digest": "c28f78fcfc83b85f886c8005439af01c4511f8b058e27598a319471515fad98b",
       "tag": "signal-data-v1-records-c28f78fcfc83b85f886c8005439af01c4511f8b058e27598a319471515fad98b",
       "release_id": 489657723,
@@ -55,6 +25,36 @@
           "name": "translations-000.tar",
           "bytes": 77199360,
           "sha256": "c49b4f66e29a2cff28533a5748b46a239704d5104b6a8c71b512c045b3cdc6f7"
+        }
+      ]
+    }
+  },
+  "components": {
+    "records": {
+      "version": 1,
+      "kind": "records",
+      "digest": "049e6d666e494f254ffd2a8c88c4b07977709110630eac659525a2e154d72aa5",
+      "tag": "signal-data-v1-records-049e6d666e494f254ffd2a8c88c4b07977709110630eac659525a2e154d72aa5",
+      "release_id": 489817409,
+      "assets": [
+        {
+          "name": "records-000.tar",
+          "bytes": 944865280,
+          "sha256": "b59bd7383127df6a7955e29e2a0f61a4197729ecadd075c0b08f07fd52eb5d94"
+        }
+      ]
+    },
+    "translations": {
+      "version": 1,
+      "kind": "translations",
+      "digest": "251a8261b0f9c1a8c1cc8f2a0005f4ed5fb21605101b0bac6fafa3b910473c2d",
+      "tag": "signal-data-v1-translations-251a8261b0f9c1a8c1cc8f2a0005f4ed5fb21605101b0bac6fafa3b910473c2d",
+      "release_id": 489817782,
+      "assets": [
+        {
+          "name": "translations-000.tar",
+          "bytes": 77199360,
+          "sha256": "8fe7350348e9dae7a55479c43464df9a85f017a5c74cea661d82138101cb3a0b"
         }
       ]
     }
