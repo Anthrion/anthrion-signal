@@ -1,16 +1,16 @@
 {
   "version": 1,
-  "generation": 692,
+  "generation": 693,
   "data_code": "56ed6cba942b20f5921899b5bdd1f1c1b69e15f5a009e9e76f71f77cb2427ef6",
-  "sha256": "607bc7bb2b8e1f3b43b247d0f4b91f89f7cb9a9676e195d047fbbe4cd32cf692",
-  "key": "signal-public-v1-607bc7bb2b8e1f3b43b247d0f4b91f89f7cb9a9676e195d047fbbe4cd32cf692-50685354987-1",
-  "public_bytes": 665035198,
-  "public_files": 6933,
-  "inputs": "5e09c07984f2342ed563ef5c16b9633fa5e7fcd0a4e326e4604412269e5c2a7d",
-  "validated_at": "2026-12-20T22:51:17.175956+00:00",
+  "sha256": "fad2008539262305c490fd3a182c9db58dd2dbd40440b5045112a70e357c5abb",
+  "key": "signal-public-v1-fad2008539262305c490fd3a182c9db58dd2dbd40440b5045112a70e357c5abb-50688901465-1",
+  "public_bytes": 665135768,
+  "public_files": 6934,
+  "inputs": "91965dd824eef16bb1c26253c7615147e4e9628f41ebd5a723b91b64e4af21df",
+  "validated_at": "2026-12-20T23:43:10.231166+00:00",
   "signature": {
     "code": "bee9579d7c99e3187ae67868f1e1168d7e9ae4cb73b89fdc7bdc0e8fd16906a3",
-    "content": "7a2aebb00f8e28f41343f0c266e477f067e8502e8cee44766a8fa4b614b1949a",
+    "content": "4f2ff1eddeedb0c7d23d95e4d00cd1714de1d7b779866d32321ad28d475c91ab",
     "translations": "1ef627a1bca8932a9086a59928f724b311e75645def5bd65d819de6b1c3703ff",
     "health": [
       [
@@ -323,14 +323,14 @@
   "storage": {
     "version": 1,
     "kind": "public",
-    "digest": "607bc7bb2b8e1f3b43b247d0f4b91f89f7cb9a9676e195d047fbbe4cd32cf692",
-    "tag": "signal-data-v1-public-607bc7bb2b8e1f3b43b247d0f4b91f89f7cb9a9676e195d047fbbe4cd32cf692",
-    "release_id": 490480275,
+    "digest": "fad2008539262305c490fd3a182c9db58dd2dbd40440b5045112a70e357c5abb",
+    "tag": "signal-data-v1-public-fad2008539262305c490fd3a182c9db58dd2dbd40440b5045112a70e357c5abb",
+    "release_id": 490514519,
     "assets": [
       {
         "name": "public-data.tar.gz",
-        "bytes": 638292563,
-        "sha256": "607bc7bb2b8e1f3b43b247d0f4b91f89f7cb9a9676e195d047fbbe4cd32cf692"
+        "bytes": 638389642,
+        "sha256": "fad2008539262305c490fd3a182c9db58dd2dbd40440b5045112a70e357c5abb"
       }
     ]
   }
