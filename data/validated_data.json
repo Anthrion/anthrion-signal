@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "generation": 686,
+  "generation": 687,
   "data_code": "56ed6cba942b20f5921899b5bdd1f1c1b69e15f5a009e9e76f71f77cb2427ef6",
-  "sha256": "560c9bcd8bd08e1396746df1344e44916b440ae7459ddee30fcdffad806cbd83",
-  "key": "signal-public-v1-560c9bcd8bd08e1396746df1344e44916b440ae7459ddee30fcdffad806cbd83-50594837342-1",
+  "sha256": "36241c65cb7a573be5822355a7cfba9f4a3ef92a64e664342d4338092df2614c",
+  "key": "signal-public-v1-36241c65cb7a573be5822355a7cfba9f4a3ef92a64e664342d4338092df2614c-50601227581-1",
   "public_bytes": 664661970,
   "public_files": 6931,
-  "inputs": "755985bdd20c033f255485ccd8189f64e654852270237a202e60ddd461eb2c5a",
-  "validated_at": "2026-12-20T07:58:54.585848+00:00",
+  "inputs": "989321ca332669465b4b2f49ff202f48636e9576064beb8d6f4127ad0ae9dcbb",
+  "validated_at": "2026-12-20T09:12:39.012636+00:00",
   "signature": {
     "code": "bee9579d7c99e3187ae67868f1e1168d7e9ae4cb73b89fdc7bdc0e8fd16906a3",
     "content": "ee17e4f7ff969e1144b1ae84afe37638b81b98f549dc9fdef9e6da56c1e4cdf7",
@@ -323,14 +323,14 @@
   "storage": {
     "version": 1,
     "kind": "public",
-    "digest": "560c9bcd8bd08e1396746df1344e44916b440ae7459ddee30fcdffad806cbd83",
-    "tag": "signal-data-v1-public-560c9bcd8bd08e1396746df1344e44916b440ae7459ddee30fcdffad806cbd83",
-    "release_id": 489817199,
+    "digest": "36241c65cb7a573be5822355a7cfba9f4a3ef92a64e664342d4338092df2614c",
+    "tag": "signal-data-v1-public-36241c65cb7a573be5822355a7cfba9f4a3ef92a64e664342d4338092df2614c",
+    "release_id": 489864203,
     "assets": [
       {
         "name": "public-data.tar.gz",
-        "bytes": 637939607,
-        "sha256": "560c9bcd8bd08e1396746df1344e44916b440ae7459ddee30fcdffad806cbd83"
+        "bytes": 637939559,
+        "sha256": "36241c65cb7a573be5822355a7cfba9f4a3ef92a64e664342d4338092df2614c"
       }
     ]
   }
