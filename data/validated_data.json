@@ -1,16 +1,16 @@
 {
   "version": 1,
-  "generation": 688,
+  "generation": 689,
   "data_code": "56ed6cba942b20f5921899b5bdd1f1c1b69e15f5a009e9e76f71f77cb2427ef6",
-  "sha256": "dc813a8e2e85bc26c0c1727a91701e4930f738f7798781d9e9123e84595b0f93",
-  "key": "signal-public-v1-dc813a8e2e85bc26c0c1727a91701e4930f738f7798781d9e9123e84595b0f93-50633466631-1",
-  "public_bytes": 664845957,
+  "sha256": "5b254d984e0383a72269b1c56a2990646a602b422d3e894322086fc81a8f8118",
+  "key": "signal-public-v1-5b254d984e0383a72269b1c56a2990646a602b422d3e894322086fc81a8f8118-50639379231-1",
+  "public_bytes": 664848923,
   "public_files": 6931,
-  "inputs": "60befa7e6054c3f7a658ba1eefeff47b8d07ba39cc9977ba123d7865f3e4c008",
-  "validated_at": "2026-12-20T14:34:33.657880+00:00",
+  "inputs": "92464124cc1b6e8a2d50d8fd01b58264a175a52c715245ab6ac7ae11816416c3",
+  "validated_at": "2026-12-20T15:40:15.385389+00:00",
   "signature": {
     "code": "bee9579d7c99e3187ae67868f1e1168d7e9ae4cb73b89fdc7bdc0e8fd16906a3",
-    "content": "de421c583f2d960ef587c6605835584276ce113bc9a87ae2bef2ce30dfa92b0c",
+    "content": "d853cbffce697e8f5eb6e730aaf5cdb49fb07561573e09b3ec2d65c9e7988f5a",
     "translations": "5ebeddfad8c17a53e6b5630e2b20ec4d93abe781e5f196d5a092bb0236c0467e",
     "health": [
       [
@@ -323,14 +323,14 @@
   "storage": {
     "version": 1,
     "kind": "public",
-    "digest": "dc813a8e2e85bc26c0c1727a91701e4930f738f7798781d9e9123e84595b0f93",
-    "tag": "signal-data-v1-public-dc813a8e2e85bc26c0c1727a91701e4930f738f7798781d9e9123e84595b0f93",
-    "release_id": 490101614,
+    "digest": "5b254d984e0383a72269b1c56a2990646a602b422d3e894322086fc81a8f8118",
+    "tag": "signal-data-v1-public-5b254d984e0383a72269b1c56a2990646a602b422d3e894322086fc81a8f8118",
+    "release_id": 490156252,
     "assets": [
       {
         "name": "public-data.tar.gz",
-        "bytes": 638112706,
-        "sha256": "dc813a8e2e85bc26c0c1727a91701e4930f738f7798781d9e9123e84595b0f93"
+        "bytes": 638121261,
+        "sha256": "5b254d984e0383a72269b1c56a2990646a602b422d3e894322086fc81a8f8118"
       }
     ]
   }
