@@ -323,45 +323,74 @@
       }
     },
     "50708568303-1": {
-      "closed": false,
+      "closed": true,
       "day": "2026-12-20",
       "limits": {
         "gemini-3.1-flash-lite": 75,
         "gemini-3.5-flash-lite": 75
       },
-      "used": {}
+      "started": true,
+      "used": {
+        "gemini-3.1-flash-lite": 8,
+        "gemini-3.5-flash-lite": 39
+      }
     }
   },
   "models": {
     "gemini-3.1-flash-lite": {
       "blocked_reason": "transient",
       "blocked_until": 1797808733.5208893,
-      "consecutive_errors": 1,
+      "consecutive_errors": 0,
       "days": {
         "2026-12-18": 380,
         "2026-12-19": 477,
-        "2026-12-20": 294
+        "2026-12-20": 227
       },
       "recent": [],
       "usage": {
-        "candidatesTokenCount": 23423077,
-        "promptTokenCount": 30594958,
+        "candidatesTokenCount": 23439146,
+        "promptTokenCount": 30616475,
         "thoughtsTokenCount": 0
       }
     },
     "gemini-3.5-flash-lite": {
       "blocked_reason": "transient",
-      "blocked_until": 1797795095.0546029,
+      "blocked_until": 1797820456.6169536,
       "consecutive_errors": 0,
       "days": {
         "2026-12-18": 220,
         "2026-12-19": 499,
-        "2026-12-20": 489
+        "2026-12-20": 453
       },
-      "recent": [],
+      "recent": [
+        {
+          "at": 1797820521.3188741,
+          "tokens": 21221
+        },
+        {
+          "at": 1797820521.4218867,
+          "tokens": 6322
+        },
+        {
+          "at": 1797820537.6446857,
+          "tokens": 19163
+        },
+        {
+          "at": 1797820537.736897,
+          "tokens": 5429
+        },
+        {
+          "at": 1797820552.7426562,
+          "tokens": 19741
+        },
+        {
+          "at": 1797820552.8418589,
+          "tokens": 5734
+        }
+      ],
       "usage": {
-        "candidatesTokenCount": 38584999,
-        "promptTokenCount": 50138090,
+        "candidatesTokenCount": 38637916,
+        "promptTokenCount": 50211343,
         "thoughtsTokenCount": 0
       }
     }
