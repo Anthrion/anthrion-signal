@@ -1,7 +1,7 @@
 {
   "code": "bee9579d7c99e3187ae67868f1e1168d7e9ae4cb73b89fdc7bdc0e8fd16906a3",
-  "content": "81868d1ceb9d800d2df7e6e5cf0c8bf354d112931837b4a2067da3207c6aaa3c",
-  "translations": "1bbe29b8d9f17d0cd6ce6c8dd77de2671ee5cb0c4980da07a1fc0db1c528c8fe",
+  "content": "ed590f9f3fbb0c592b6dded505ea6b193b13f107e79a1470efc275d1d2dcd51d",
+  "translations": "ad02bcbcdabf5fbba8b8c2f67bbbe786e270860ee987be3ca50bc1572fe00380",
   "health": [
     [
       "find_tender",
@@ -53,7 +53,7 @@
     ],
     [
       "la_ramp",
-      "failed"
+      "healthy"
     ],
     [
       "grants",
@@ -221,7 +221,7 @@
     ],
     [
       "canada_buys",
-      "healthy"
+      "partial"
     ],
     [
       "seao_qc",
@@ -289,7 +289,7 @@
     ],
     [
       "caribbean_cdb",
-      "failed"
+      "healthy"
     ],
     [
       "caribbean_worldbank",
@@ -305,7 +305,7 @@
     ],
     [
       "lc_finance",
-      "partial"
+      "failed"
     ]
   ],
   "day": "2026-12-23"
