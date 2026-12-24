@@ -195,40 +195,53 @@
       }
     },
     "51609285077-1": {
-      "closed": false,
+      "closed": true,
       "day": "2026-12-24",
       "limits": {
         "gemini-3.1-flash-lite": 75,
         "gemini-3.5-flash-lite": 75
       },
-      "used": {}
+      "started": true,
+      "used": {
+        "gemini-3.1-flash-lite": 75,
+        "gemini-3.5-flash-lite": 2
+      }
     }
   },
   "models": {
     "gemini-3.1-flash-lite": {
       "blocked_reason": "transient",
-      "blocked_until": 1798106976.1313002,
-      "consecutive_errors": 1,
+      "blocked_until": 1798125318.7899573,
+      "consecutive_errors": 0,
       "days": {
         "2026-12-22": 272,
         "2026-12-23": 286,
         "2026-12-24": 99
       },
-      "recent": [],
+      "recent": [
+        {
+          "at": 1798125554.1876144,
+          "tokens": 15098
+        },
+        {
+          "at": 1798125554.2992744,
+          "tokens": 4338
+        }
+      ],
       "usage": {
-        "candidatesTokenCount": 24393847,
-        "promptTokenCount": 31878313,
+        "candidatesTokenCount": 24496625,
+        "promptTokenCount": 32009851,
         "thoughtsTokenCount": 0
       }
     },
     "gemini-3.5-flash-lite": {
       "blocked_reason": "transient",
-      "blocked_until": 1798107106.3940005,
-      "consecutive_errors": 4,
+      "blocked_until": 1798125700.496481,
+      "consecutive_errors": 5,
       "days": {
         "2026-12-22": 148,
         "2026-12-23": 225,
-        "2026-12-24": 77
+        "2026-12-24": 4
       },
       "recent": [],
       "usage": {
