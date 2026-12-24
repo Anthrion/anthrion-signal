@@ -1,7 +1,7 @@
 {
   "code": "bee9579d7c99e3187ae67868f1e1168d7e9ae4cb73b89fdc7bdc0e8fd16906a3",
-  "content": "ba7191381aef78329d5dab9a37d688a112f8498c90e07ec50e85c4a4701c0a05",
-  "translations": "d8fa37c269fc884fe365a7af378b4e4c56236903448b7390b45320bff4177e72",
+  "content": "46347db626d3229b27fe015072d025ffdb26975fa1e6e737470cc4a99bd56528",
+  "translations": "c84c4317e906d7053374efec35cf7cb2bb0c8ed360c27b8d2bbc1e518987458f",
   "health": [
     [
       "find_tender",
@@ -53,7 +53,7 @@
     ],
     [
       "la_ramp",
-      "failed"
+      "healthy"
     ],
     [
       "grants",
@@ -289,7 +289,7 @@
     ],
     [
       "caribbean_cdb",
-      "healthy"
+      "failed"
     ],
     [
       "caribbean_worldbank",
@@ -305,7 +305,7 @@
     ],
     [
       "lc_finance",
-      "partial"
+      "failed"
     ]
   ],
   "day": "2026-12-24"
