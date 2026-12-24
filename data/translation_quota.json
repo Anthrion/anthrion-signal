@@ -182,40 +182,77 @@
       }
     },
     "51555883240-1": {
-      "closed": false,
+      "closed": true,
       "day": "2026-12-24",
       "limits": {
         "gemini-3.1-flash-lite": 75,
         "gemini-3.5-flash-lite": 75
       },
-      "used": {}
+      "started": true,
+      "used": {
+        "gemini-3.1-flash-lite": 24,
+        "gemini-3.5-flash-lite": 2
+      }
     }
   },
   "models": {
     "gemini-3.1-flash-lite": {
       "blocked_reason": "transient",
-      "blocked_until": 1798098045.0043101,
+      "blocked_until": 1798106976.1313002,
       "consecutive_errors": 1,
       "days": {
         "2026-12-22": 272,
         "2026-12-23": 286,
-        "2026-12-24": 75
+        "2026-12-24": 24
       },
-      "recent": [],
+      "recent": [
+        {
+          "at": 1798106866.4641614,
+          "tokens": 16675
+        },
+        {
+          "at": 1798106866.576708,
+          "tokens": 3913
+        },
+        {
+          "at": 1798106879.4562688,
+          "tokens": 19266
+        },
+        {
+          "at": 1798106879.529949,
+          "tokens": 5325
+        },
+        {
+          "at": 1798106893.803465,
+          "tokens": 19571
+        },
+        {
+          "at": 1798106893.9015439,
+          "tokens": 5420
+        },
+        {
+          "at": 1798106909.3477194,
+          "tokens": 19571
+        },
+        {
+          "at": 1798106909.4519594,
+          "tokens": 5420
+        }
+      ],
       "usage": {
-        "candidatesTokenCount": 24365195,
-        "promptTokenCount": 31840760,
+        "candidatesTokenCount": 24393847,
+        "promptTokenCount": 31878313,
         "thoughtsTokenCount": 0
       }
     },
     "gemini-3.5-flash-lite": {
       "blocked_reason": "transient",
-      "blocked_until": 1798098114.12403,
-      "consecutive_errors": 3,
+      "blocked_until": 1798107106.3940005,
+      "consecutive_errors": 4,
       "days": {
         "2026-12-22": 148,
         "2026-12-23": 225,
-        "2026-12-24": 75
+        "2026-12-24": 2
       },
       "recent": [],
       "usage": {
