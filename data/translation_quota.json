@@ -1,70 +1,5 @@
 {
   "allocations": {
-    "50755536035-1": {
-      "closed": true,
-      "day": "2026-12-21",
-      "limits": {
-        "gemini-3.1-flash-lite": 75,
-        "gemini-3.5-flash-lite": 75
-      },
-      "started": true,
-      "used": {
-        "gemini-3.1-flash-lite": 4,
-        "gemini-3.5-flash-lite": 28
-      }
-    },
-    "50861997684-1": {
-      "closed": true,
-      "day": "2026-12-21",
-      "limits": {
-        "gemini-3.1-flash-lite": 75,
-        "gemini-3.5-flash-lite": 75
-      },
-      "started": true,
-      "used": {
-        "gemini-3.1-flash-lite": 6,
-        "gemini-3.5-flash-lite": 44
-      }
-    },
-    "50867090122-1": {
-      "closed": true,
-      "day": "2026-12-21",
-      "limits": {
-        "gemini-3.1-flash-lite": 75,
-        "gemini-3.5-flash-lite": 75
-      },
-      "started": true,
-      "used": {
-        "gemini-3.1-flash-lite": 12,
-        "gemini-3.5-flash-lite": 14
-      }
-    },
-    "50940803478-1": {
-      "closed": true,
-      "day": "2026-12-21",
-      "limits": {
-        "gemini-3.1-flash-lite": 75,
-        "gemini-3.5-flash-lite": 75
-      },
-      "started": true,
-      "used": {
-        "gemini-3.1-flash-lite": 38,
-        "gemini-3.5-flash-lite": 8
-      }
-    },
-    "50995389748-1": {
-      "closed": true,
-      "day": "2026-12-21",
-      "limits": {
-        "gemini-3.1-flash-lite": 75,
-        "gemini-3.5-flash-lite": 75
-      },
-      "started": true,
-      "used": {
-        "gemini-3.1-flash-lite": 74,
-        "gemini-3.5-flash-lite": 42
-      }
-    },
     "51005944340-1": {
       "closed": true,
       "day": "2026-12-22",
@@ -253,7 +188,6 @@
       "blocked_until": 1798098045.0043101,
       "consecutive_errors": 1,
       "days": {
-        "2026-12-21": 134,
         "2026-12-22": 272,
         "2026-12-23": 286
       },
@@ -294,7 +228,6 @@
       "blocked_until": 1798098114.12403,
       "consecutive_errors": 3,
       "days": {
-        "2026-12-21": 136,
         "2026-12-22": 148,
         "2026-12-23": 225
       },
