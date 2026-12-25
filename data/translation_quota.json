@@ -1,96 +1,5 @@
 {
   "allocations": {
-    "51005944340-1": {
-      "closed": true,
-      "day": "2026-12-22",
-      "limits": {
-        "gemini-3.1-flash-lite": 75,
-        "gemini-3.5-flash-lite": 75
-      },
-      "started": true,
-      "used": {
-        "gemini-3.1-flash-lite": 18,
-        "gemini-3.5-flash-lite": 2
-      }
-    },
-    "51088142438-1": {
-      "closed": true,
-      "day": "2026-12-22",
-      "limits": {
-        "gemini-3.1-flash-lite": 75,
-        "gemini-3.5-flash-lite": 75
-      },
-      "started": true,
-      "used": {
-        "gemini-3.1-flash-lite": 32,
-        "gemini-3.5-flash-lite": 18
-      }
-    },
-    "51106487804-1": {
-      "closed": true,
-      "day": "2026-12-22",
-      "limits": {
-        "gemini-3.1-flash-lite": 75,
-        "gemini-3.5-flash-lite": 75
-      },
-      "started": true,
-      "used": {
-        "gemini-3.1-flash-lite": 20,
-        "gemini-3.5-flash-lite": 12
-      }
-    },
-    "51165726484-1": {
-      "closed": true,
-      "day": "2026-12-22",
-      "limits": {
-        "gemini-3.1-flash-lite": 75,
-        "gemini-3.5-flash-lite": 75
-      },
-      "started": true,
-      "used": {
-        "gemini-3.1-flash-lite": 74,
-        "gemini-3.5-flash-lite": 51
-      }
-    },
-    "51177339888-1": {
-      "closed": true,
-      "day": "2026-12-22",
-      "limits": {
-        "gemini-3.1-flash-lite": 75,
-        "gemini-3.5-flash-lite": 75
-      },
-      "started": true,
-      "used": {
-        "gemini-3.1-flash-lite": 31,
-        "gemini-3.5-flash-lite": 14
-      }
-    },
-    "51221916181-1": {
-      "closed": true,
-      "day": "2026-12-22",
-      "limits": {
-        "gemini-3.1-flash-lite": 75,
-        "gemini-3.5-flash-lite": 75
-      },
-      "started": true,
-      "used": {
-        "gemini-3.1-flash-lite": 28,
-        "gemini-3.5-flash-lite": 13
-      }
-    },
-    "51274762138-1": {
-      "closed": true,
-      "day": "2026-12-22",
-      "limits": {
-        "gemini-3.1-flash-lite": 75,
-        "gemini-3.5-flash-lite": 75
-      },
-      "started": true,
-      "used": {
-        "gemini-3.1-flash-lite": 69,
-        "gemini-3.5-flash-lite": 38
-      }
-    },
     "51280962749-1": {
       "closed": true,
       "day": "2026-12-23",
@@ -278,7 +187,6 @@
       "blocked_until": 1798184946.864353,
       "consecutive_errors": 0,
       "days": {
-        "2026-12-22": 272,
         "2026-12-23": 286,
         "2026-12-24": 222
       },
@@ -294,7 +202,6 @@
       "blocked_until": 1798185112.9227226,
       "consecutive_errors": 0,
       "days": {
-        "2026-12-22": 148,
         "2026-12-23": 225,
         "2026-12-24": 239
       },
