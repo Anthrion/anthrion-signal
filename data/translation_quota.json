@@ -179,6 +179,15 @@
         "gemini-3.1-flash-lite": 36,
         "gemini-3.5-flash-lite": 75
       }
+    },
+    "51763837051-1": {
+      "closed": false,
+      "day": "2026-12-25",
+      "limits": {
+        "gemini-3.1-flash-lite": 75,
+        "gemini-3.5-flash-lite": 75
+      },
+      "used": {}
     }
   },
   "models": {
@@ -188,7 +197,8 @@
       "consecutive_errors": 0,
       "days": {
         "2026-12-23": 286,
-        "2026-12-24": 222
+        "2026-12-24": 222,
+        "2026-12-25": 75
       },
       "recent": [],
       "usage": {
@@ -203,7 +213,8 @@
       "consecutive_errors": 0,
       "days": {
         "2026-12-23": 225,
-        "2026-12-24": 239
+        "2026-12-24": 239,
+        "2026-12-25": 75
       },
       "recent": [],
       "usage": {
