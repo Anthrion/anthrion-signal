@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "generation": 730,
+  "generation": 731,
   "data_code": "56ed6cba942b20f5921899b5bdd1f1c1b69e15f5a009e9e76f71f77cb2427ef6",
-  "sha256": "8136d1b2b74f2e10b71055efe5b404e25081526e07a1e3a19f2067ff2a5c41bf",
-  "key": "signal-public-v1-8136d1b2b74f2e10b71055efe5b404e25081526e07a1e3a19f2067ff2a5c41bf-51844615447-1",
-  "public_bytes": 688771357,
-  "public_files": 7045,
-  "inputs": "b24b3b3a254c83caa522d47c2c9894f77dd2ecf4484e09c13916eec8b48a28b9",
-  "validated_at": "2026-12-25T21:28:38.275023+00:00",
+  "sha256": "674424d2aaa9a7fbe128ec2d55f08f071e61100a06b332b9396c6e13c405c3b5",
+  "key": "signal-public-v1-674424d2aaa9a7fbe128ec2d55f08f071e61100a06b332b9396c6e13c405c3b5-51855740874-1",
+  "public_bytes": 689319036,
+  "public_files": 7046,
+  "inputs": "7db49bf7a4ff3cf51918ac8f4c2ca22f8c77308b9a1ddb085ef8e4f7a57f8001",
+  "validated_at": "2026-12-25T23:03:02.725355+00:00",
   "signature": {
     "code": "bee9579d7c99e3187ae67868f1e1168d7e9ae4cb73b89fdc7bdc0e8fd16906a3",
-    "content": "69cb3f4d52999516b19e50d803f7845ca67f6df49f5e1b32be29711c662b8989",
-    "translations": "a25aecd7533056585dce1ff065272992090252ddbb35a7223d57c743a2ae5e6f",
+    "content": "a6a3d9d4c186b171263a5ad8a053d31eecee053f53fce27916ae468e9e409a9c",
+    "translations": "0756b4951faa3d3f06d8fea5eff9c4a55cbba28d6a4d4835d254329b8b6b3a15",
     "health": [
       [
         "find_tender",
@@ -51,11 +51,11 @@
       ],
       [
         "germany",
-        "failed"
+        "partial"
       ],
       [
         "spain",
-        "failed"
+        "partial"
       ],
       [
         "nyc_city_record",
@@ -323,14 +323,14 @@
   "storage": {
     "version": 1,
     "kind": "public",
-    "digest": "8136d1b2b74f2e10b71055efe5b404e25081526e07a1e3a19f2067ff2a5c41bf",
-    "tag": "signal-data-v1-public-8136d1b2b74f2e10b71055efe5b404e25081526e07a1e3a19f2067ff2a5c41bf",
-    "release_id": 497742622,
+    "digest": "674424d2aaa9a7fbe128ec2d55f08f071e61100a06b332b9396c6e13c405c3b5",
+    "tag": "signal-data-v1-public-674424d2aaa9a7fbe128ec2d55f08f071e61100a06b332b9396c6e13c405c3b5",
+    "release_id": 497810599,
     "assets": [
       {
         "name": "public-data.tar.gz",
-        "bytes": 660998693,
-        "sha256": "8136d1b2b74f2e10b71055efe5b404e25081526e07a1e3a19f2067ff2a5c41bf"
+        "bytes": 661510948,
+        "sha256": "674424d2aaa9a7fbe128ec2d55f08f071e61100a06b332b9396c6e13c405c3b5"
       }
     ]
   }
