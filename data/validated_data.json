@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "generation": 724,
+  "generation": 725,
   "data_code": "56ed6cba942b20f5921899b5bdd1f1c1b69e15f5a009e9e76f71f77cb2427ef6",
-  "sha256": "4236cdb9fb2c5709cbe26a80d54857d657fbacc6f1c9f9c29ffbd121a0ed81d5",
-  "key": "signal-public-v1-4236cdb9fb2c5709cbe26a80d54857d657fbacc6f1c9f9c29ffbd121a0ed81d5-51695425698-1",
-  "public_bytes": 685914988,
-  "public_files": 7034,
-  "inputs": "bca8278aae37eec6212f0f54bb0c80fe2a41c194c06492e36a2defd73611a1f5",
-  "validated_at": "2026-12-25T01:09:09.711915+00:00",
+  "sha256": "f7cc0e84ed3b0f0cb961e004bf6f69fc0bf268ee1564d47ecc660c65d0115cec",
+  "key": "signal-public-v1-f7cc0e84ed3b0f0cb961e004bf6f69fc0bf268ee1564d47ecc660c65d0115cec-51711950641-1",
+  "public_bytes": 687203401,
+  "public_files": 7040,
+  "inputs": "213389643e1c113b5667f6ca190f12409a13b02b2272a931e1676f2a08511460",
+  "validated_at": "2026-12-25T03:52:53.187517+00:00",
   "signature": {
     "code": "bee9579d7c99e3187ae67868f1e1168d7e9ae4cb73b89fdc7bdc0e8fd16906a3",
-    "content": "a8ce9c11d5acff63aeb8481385b98a51b3dc1797179b158c7405fb13e83290a7",
-    "translations": "ea70393abddf4d62f03d3f75e2fa0545443185fd79659eced99fd1662e2e7d16",
+    "content": "e82323019cf114c1729b14e0d7979f6c751214d03a52cb32ad676707424e6fda",
+    "translations": "0754eec3263bb7d3d5037e654a9cee5962ccf63683a90022692bb9292c673fc7",
     "health": [
       [
         "find_tender",
@@ -231,7 +231,7 @@
       ],
       [
         "canada_buys",
-        "healthy"
+        "partial"
       ],
       [
         "seao_qc",
@@ -315,7 +315,7 @@
       ],
       [
         "lc_finance",
-        "failed"
+        "partial"
       ]
     ],
     "day": "2026-12-25"
@@ -323,14 +323,14 @@
   "storage": {
     "version": 1,
     "kind": "public",
-    "digest": "4236cdb9fb2c5709cbe26a80d54857d657fbacc6f1c9f9c29ffbd121a0ed81d5",
-    "tag": "signal-data-v1-public-4236cdb9fb2c5709cbe26a80d54857d657fbacc6f1c9f9c29ffbd121a0ed81d5",
-    "release_id": 496789124,
+    "digest": "f7cc0e84ed3b0f0cb961e004bf6f69fc0bf268ee1564d47ecc660c65d0115cec",
+    "tag": "signal-data-v1-public-f7cc0e84ed3b0f0cb961e004bf6f69fc0bf268ee1564d47ecc660c65d0115cec",
+    "release_id": 496905777,
     "assets": [
       {
         "name": "public-data.tar.gz",
-        "bytes": 658282081,
-        "sha256": "4236cdb9fb2c5709cbe26a80d54857d657fbacc6f1c9f9c29ffbd121a0ed81d5"
+        "bytes": 659510118,
+        "sha256": "f7cc0e84ed3b0f0cb961e004bf6f69fc0bf268ee1564d47ecc660c65d0115cec"
       }
     ]
   }
