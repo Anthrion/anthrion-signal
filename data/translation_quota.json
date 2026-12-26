@@ -208,45 +208,70 @@
       }
     },
     "51971449364-1": {
-      "closed": false,
+      "closed": true,
       "day": "2026-12-26",
       "limits": {
         "gemini-3.1-flash-lite": 75,
         "gemini-3.5-flash-lite": 75
       },
-      "used": {}
+      "started": true,
+      "used": {
+        "gemini-3.1-flash-lite": 18,
+        "gemini-3.5-flash-lite": 21
+      }
     }
   },
   "models": {
     "gemini-3.1-flash-lite": {
       "blocked_reason": "transient",
-      "blocked_until": 1798295974.4200122,
+      "blocked_until": 1798303010.0310602,
       "consecutive_errors": 1,
       "days": {
         "2026-12-24": 222,
         "2026-12-25": 240,
-        "2026-12-26": 161
+        "2026-12-26": 104
       },
-      "recent": [],
+      "recent": [
+        {
+          "at": 1798302904.217281,
+          "tokens": 13180
+        },
+        {
+          "at": 1798302904.2855804,
+          "tokens": 3838
+        },
+        {
+          "at": 1798302922.2468264,
+          "tokens": 18490
+        },
+        {
+          "at": 1798302922.3633506,
+          "tokens": 10630
+        },
+        {
+          "at": 1798302922.451128,
+          "tokens": 4127
+        }
+      ],
       "usage": {
-        "candidatesTokenCount": 25067965,
-        "promptTokenCount": 32752454,
+        "candidatesTokenCount": 25086068,
+        "promptTokenCount": 32779101,
         "thoughtsTokenCount": 0
       }
     },
     "gemini-3.5-flash-lite": {
       "blocked_reason": "transient",
-      "blocked_until": 1798278633.6940732,
-      "consecutive_errors": 0,
+      "blocked_until": 1798302940.9312701,
+      "consecutive_errors": 2,
       "days": {
         "2026-12-24": 239,
         "2026-12-25": 342,
-        "2026-12-26": 158
+        "2026-12-26": 104
       },
       "recent": [],
       "usage": {
-        "candidatesTokenCount": 39881613,
-        "promptTokenCount": 51814075,
+        "candidatesTokenCount": 39903109,
+        "promptTokenCount": 51843409,
         "thoughtsTokenCount": 0
       }
     }
