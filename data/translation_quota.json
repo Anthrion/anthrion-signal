@@ -195,36 +195,81 @@
       }
     },
     "51959700631-1": {
-      "closed": false,
+      "closed": true,
       "day": "2026-12-26",
       "limits": {
         "gemini-3.1-flash-lite": 75,
         "gemini-3.5-flash-lite": 75
       },
-      "used": {}
+      "started": true,
+      "used": {
+        "gemini-3.1-flash-lite": 63,
+        "gemini-3.5-flash-lite": 75
+      }
     }
   },
   "models": {
     "gemini-3.1-flash-lite": {
       "blocked_reason": "transient",
-      "blocked_until": 1798278428.0665762,
-      "consecutive_errors": 0,
+      "blocked_until": 1798295974.4200122,
+      "consecutive_errors": 1,
       "days": {
         "2026-12-24": 222,
         "2026-12-25": 240,
-        "2026-12-26": 98
+        "2026-12-26": 86
       },
-      "recent": [],
+      "recent": [
+        {
+          "at": 1798295860.7546272,
+          "tokens": 19758
+        },
+        {
+          "at": 1798295860.8412013,
+          "tokens": 6604
+        },
+        {
+          "at": 1798295878.8237543,
+          "tokens": 25198
+        },
+        {
+          "at": 1798295878.90523,
+          "tokens": 11919
+        },
+        {
+          "at": 1798295878.9589145,
+          "tokens": 3275
+        },
+        {
+          "at": 1798295892.994413,
+          "tokens": 18599
+        },
+        {
+          "at": 1798295893.0857682,
+          "tokens": 9034
+        },
+        {
+          "at": 1798295893.1498055,
+          "tokens": 2575
+        },
+        {
+          "at": 1798295906.1069214,
+          "tokens": 14885
+        },
+        {
+          "at": 1798295906.2203345,
+          "tokens": 6613
+        }
+      ],
       "usage": {
-        "candidatesTokenCount": 24983135,
-        "promptTokenCount": 32645151,
+        "candidatesTokenCount": 25067965,
+        "promptTokenCount": 32752454,
         "thoughtsTokenCount": 0
       }
     },
     "gemini-3.5-flash-lite": {
       "blocked_reason": "transient",
       "blocked_until": 1798278633.6940732,
-      "consecutive_errors": 3,
+      "consecutive_errors": 0,
       "days": {
         "2026-12-24": 239,
         "2026-12-25": 342,
@@ -232,8 +277,8 @@
       },
       "recent": [],
       "usage": {
-        "candidatesTokenCount": 39775104,
-        "promptTokenCount": 51679105,
+        "candidatesTokenCount": 39881613,
+        "promptTokenCount": 51814075,
         "thoughtsTokenCount": 0
       }
     }
