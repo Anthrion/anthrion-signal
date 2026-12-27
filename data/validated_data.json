@@ -1,16 +1,16 @@
 {
   "version": 1,
-  "generation": 744,
+  "generation": 745,
   "data_code": "56ed6cba942b20f5921899b5bdd1f1c1b69e15f5a009e9e76f71f77cb2427ef6",
-  "sha256": "571603e3698c8f9d899798a4f8f6e50d4f1ad5e171e4efe23e622ddd3c07d7ea",
-  "key": "signal-public-v1-571603e3698c8f9d899798a4f8f6e50d4f1ad5e171e4efe23e622ddd3c07d7ea-52119681182-1",
-  "public_bytes": 692475063,
+  "sha256": "b014a349d79d5a42c91e6664add23a98acd476e0afa526fcb7dbdec18fd8b9f3",
+  "key": "signal-public-v1-b014a349d79d5a42c91e6664add23a98acd476e0afa526fcb7dbdec18fd8b9f3-52137025107-1",
+  "public_bytes": 692475096,
   "public_files": 7051,
-  "inputs": "b6e29f9b6e2e9f3de92a316632e8e1bd8b645d9a14667d1643acedb0ce666d57",
-  "validated_at": "2026-12-27T15:03:33.205522+00:00",
+  "inputs": "4d4f94fe466b6abdaf1901a4ccd6ffb533007ceba2dd1618a8d05b764aec53c3",
+  "validated_at": "2026-12-27T17:06:16.320477+00:00",
   "signature": {
     "code": "bee9579d7c99e3187ae67868f1e1168d7e9ae4cb73b89fdc7bdc0e8fd16906a3",
-    "content": "cac298359b5f3bce5fe9c74b5ef3666b07e7907093461a6039c2b6fc564247be",
+    "content": "69e272d78e227caf2920b7dd144f06efc9a71d5de718f513d8f056e94ddc6946",
     "translations": "f994ca1175d06f3b15523c7528b0919652b7319b313205a61c0986d20150e07e",
     "health": [
       [
@@ -323,14 +323,14 @@
   "storage": {
     "version": 1,
     "kind": "public",
-    "digest": "571603e3698c8f9d899798a4f8f6e50d4f1ad5e171e4efe23e622ddd3c07d7ea",
-    "tag": "signal-data-v1-public-571603e3698c8f9d899798a4f8f6e50d4f1ad5e171e4efe23e622ddd3c07d7ea",
-    "release_id": 499674746,
+    "digest": "b014a349d79d5a42c91e6664add23a98acd476e0afa526fcb7dbdec18fd8b9f3",
+    "tag": "signal-data-v1-public-b014a349d79d5a42c91e6664add23a98acd476e0afa526fcb7dbdec18fd8b9f3",
+    "release_id": 499795055,
     "assets": [
       {
         "name": "public-data.tar.gz",
-        "bytes": 664519882,
-        "sha256": "571603e3698c8f9d899798a4f8f6e50d4f1ad5e171e4efe23e622ddd3c07d7ea"
+        "bytes": 664519544,
+        "sha256": "b014a349d79d5a42c91e6664add23a98acd476e0afa526fcb7dbdec18fd8b9f3"
       }
     ]
   }

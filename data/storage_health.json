@@ -1,17 +1,17 @@
 {
-  "measured_at": "2026-12-27T15:05:35.599026+00:00",
+  "measured_at": "2026-12-27T17:08:43.966653+00:00",
   "metrics": {
-    "retained_bytes": 1067214902,
+    "retained_bytes": 1067215594,
     "retained_files": 306,
     "largest_retained_file": 91576181,
     "largest_snapshot_asset": 987688960,
-    "public_archive_bytes": 664519882,
-    "public_bytes": 692475063,
+    "public_archive_bytes": 664519544,
+    "public_bytes": 692475096,
     "public_files": 7051,
-    "control_bytes": 19632,
-    "runner_free_bytes": 89049354240,
-    "repository_bytes": 5761024,
-    "release_storage_bytes": 22284244445,
+    "control_bytes": 20097,
+    "runner_free_bytes": 92707139584,
+    "repository_bytes": 5768192,
+    "release_storage_bytes": 22284834216,
     "release_count": 40
   },
   "warnings": []
