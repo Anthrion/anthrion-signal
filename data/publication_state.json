@@ -1,7 +1,7 @@
 {
   "code": "bee9579d7c99e3187ae67868f1e1168d7e9ae4cb73b89fdc7bdc0e8fd16906a3",
-  "content": "ef5dbcf10c245eddb0fef74a438c832a52a702ebec9274645a0c52ea54004ab6",
-  "translations": "b99f058779f6998b8ceeecf0a21cfb47074dfbdc875d3a8fdc94e53a9e9e9a4e",
+  "content": "9491ebcf2d2e2489f461491cc55a30cd26c232b0de430c97ca23fff849e81c01",
+  "translations": "5619c7d5b68d7c9170ce089c711c434ac5971139401362895c65ee8c76148856",
   "health": [
     [
       "find_tender",
@@ -21,7 +21,7 @@
     ],
     [
       "govuk",
-      "healthy"
+      "partial"
     ],
     [
       "digital_outcomes",
@@ -41,11 +41,11 @@
     ],
     [
       "germany",
-      "failed"
+      "partial"
     ],
     [
       "spain",
-      "partial"
+      "healthy"
     ],
     [
       "nyc_city_record",
@@ -289,7 +289,7 @@
     ],
     [
       "caribbean_cdb",
-      "failed"
+      "healthy"
     ],
     [
       "caribbean_worldbank",
@@ -305,7 +305,7 @@
     ],
     [
       "lc_finance",
-      "failed"
+      "partial"
     ]
   ],
   "day": "2026-12-28"
