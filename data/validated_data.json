@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "generation": 753,
+  "generation": 754,
   "data_code": "56ed6cba942b20f5921899b5bdd1f1c1b69e15f5a009e9e76f71f77cb2427ef6",
-  "sha256": "5200c28461dcc0cff45e3c4ba5d07eb1ef96140d7bd0f1e628d70ec2721249da",
-  "key": "signal-public-v1-5200c28461dcc0cff45e3c4ba5d07eb1ef96140d7bd0f1e628d70ec2721249da-52362438370-1",
-  "public_bytes": 693405625,
-  "public_files": 7053,
-  "inputs": "8e3a89d2a2f91a7026f760046b0df7f9bece1cd7edb24f65622ab82158f19e75",
-  "validated_at": "2026-12-28T19:46:42.061954+00:00",
+  "sha256": "44768ce4d9ef75d4e0c15c2288b21f77e669ed037e38f02dc96fa5e3c31fbdd0",
+  "key": "signal-public-v1-44768ce4d9ef75d4e0c15c2288b21f77e669ed037e38f02dc96fa5e3c31fbdd0-52404509864-1",
+  "public_bytes": 694781416,
+  "public_files": 7056,
+  "inputs": "49f7e6ab758be5c59bdef15ea82c28877e57c2886f29a7b193cfef669353810a",
+  "validated_at": "2026-12-29T00:08:21.309029+00:00",
   "signature": {
     "code": "bee9579d7c99e3187ae67868f1e1168d7e9ae4cb73b89fdc7bdc0e8fd16906a3",
-    "content": "3aaa01796179e431adb0b8f0a5807c814963ce898ce73011190bd47a09e469c5",
-    "translations": "5619c7d5b68d7c9170ce089c711c434ac5971139401362895c65ee8c76148856",
+    "content": "b7f9f10efe2394067981f0d9e0a553061e3a4d2fd2c5c04a18c7158d3567bffd",
+    "translations": "7e033347ba051b36518d1f02f40a6a3dee8b7e67bd4c2f26db4cadf1a9760388",
     "health": [
       [
         "find_tender",
@@ -31,7 +31,7 @@
       ],
       [
         "govuk",
-        "partial"
+        "healthy"
       ],
       [
         "digital_outcomes",
@@ -55,7 +55,7 @@
       ],
       [
         "spain",
-        "healthy"
+        "partial"
       ],
       [
         "nyc_city_record",
@@ -63,11 +63,11 @@
       ],
       [
         "la_ramp",
-        "healthy"
+        "failed"
       ],
       [
         "grants",
-        "partial"
+        "failed"
       ],
       [
         "etenders_ni",
@@ -299,7 +299,7 @@
       ],
       [
         "caribbean_cdb",
-        "healthy"
+        "failed"
       ],
       [
         "caribbean_worldbank",
@@ -318,19 +318,19 @@
         "partial"
       ]
     ],
-    "day": "2026-12-28"
+    "day": "2026-12-29"
   },
   "storage": {
     "version": 1,
     "kind": "public",
-    "digest": "5200c28461dcc0cff45e3c4ba5d07eb1ef96140d7bd0f1e628d70ec2721249da",
-    "tag": "signal-data-v1-public-5200c28461dcc0cff45e3c4ba5d07eb1ef96140d7bd0f1e628d70ec2721249da",
-    "release_id": 501386271,
+    "digest": "44768ce4d9ef75d4e0c15c2288b21f77e669ed037e38f02dc96fa5e3c31fbdd0",
+    "tag": "signal-data-v1-public-44768ce4d9ef75d4e0c15c2288b21f77e669ed037e38f02dc96fa5e3c31fbdd0",
+    "release_id": 501648115,
     "assets": [
       {
         "name": "public-data.tar.gz",
-        "bytes": 665411462,
-        "sha256": "5200c28461dcc0cff45e3c4ba5d07eb1ef96140d7bd0f1e628d70ec2721249da"
+        "bytes": 666707493,
+        "sha256": "44768ce4d9ef75d4e0c15c2288b21f77e669ed037e38f02dc96fa5e3c31fbdd0"
       }
     ]
   }
