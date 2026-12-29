@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "generation": 755,
+  "generation": 756,
   "data_code": "56ed6cba942b20f5921899b5bdd1f1c1b69e15f5a009e9e76f71f77cb2427ef6",
-  "sha256": "b3aed0e1db8954642571a3815d5c2fa07db95445f2f24f9297853571810e0578",
-  "key": "signal-public-v1-b3aed0e1db8954642571a3815d5c2fa07db95445f2f24f9297853571810e0578-52431925621-1",
-  "public_bytes": 694780219,
-  "public_files": 7056,
-  "inputs": "49f7e6ab758be5c59bdef15ea82c28877e57c2886f29a7b193cfef669353810a",
-  "validated_at": "2026-12-29T02:37:53.409090+00:00",
+  "sha256": "41006e5b2d0234fe3fc06a3d09113616eb46c8b6ab8b3b580a7ba209f1789440",
+  "key": "signal-public-v1-41006e5b2d0234fe3fc06a3d09113616eb46c8b6ab8b3b580a7ba209f1789440-52452876750-1",
+  "public_bytes": 695830346,
+  "public_files": 7066,
+  "inputs": "5893f2b486bd28cbbc64523ccdc638dca8b0c586c60bc4fca5976b74251c018d",
+  "validated_at": "2026-12-29T06:11:03.273517+00:00",
   "signature": {
     "code": "bee9579d7c99e3187ae67868f1e1168d7e9ae4cb73b89fdc7bdc0e8fd16906a3",
-    "content": "b7f9f10efe2394067981f0d9e0a553061e3a4d2fd2c5c04a18c7158d3567bffd",
-    "translations": "7e033347ba051b36518d1f02f40a6a3dee8b7e67bd4c2f26db4cadf1a9760388",
+    "content": "c531a7556f694fc0e259c4c1a181f99f8bb0e56bb1330761ede42b43e13bc7a5",
+    "translations": "daea5ceba0cd2a8d5e0aa816d962aea97fb2fde314c1ec4007f535de80021011",
     "health": [
       [
         "find_tender",
@@ -31,7 +31,7 @@
       ],
       [
         "govuk",
-        "healthy"
+        "partial"
       ],
       [
         "digital_outcomes",
@@ -55,7 +55,7 @@
       ],
       [
         "spain",
-        "partial"
+        "healthy"
       ],
       [
         "nyc_city_record",
@@ -67,7 +67,7 @@
       ],
       [
         "grants",
-        "failed"
+        "partial"
       ],
       [
         "etenders_ni",
@@ -231,7 +231,7 @@
       ],
       [
         "canada_buys",
-        "healthy"
+        "partial"
       ],
       [
         "seao_qc",
@@ -315,7 +315,7 @@
       ],
       [
         "lc_finance",
-        "partial"
+        "failed"
       ]
     ],
     "day": "2026-12-29"
@@ -323,14 +323,14 @@
   "storage": {
     "version": 1,
     "kind": "public",
-    "digest": "b3aed0e1db8954642571a3815d5c2fa07db95445f2f24f9297853571810e0578",
-    "tag": "signal-data-v1-public-b3aed0e1db8954642571a3815d5c2fa07db95445f2f24f9297853571810e0578",
-    "release_id": 501772724,
+    "digest": "41006e5b2d0234fe3fc06a3d09113616eb46c8b6ab8b3b580a7ba209f1789440",
+    "tag": "signal-data-v1-public-41006e5b2d0234fe3fc06a3d09113616eb46c8b6ab8b3b580a7ba209f1789440",
+    "release_id": 501949063,
     "assets": [
       {
         "name": "public-data.tar.gz",
-        "bytes": 666705575,
-        "sha256": "b3aed0e1db8954642571a3815d5c2fa07db95445f2f24f9297853571810e0578"
+        "bytes": 667718961,
+        "sha256": "41006e5b2d0234fe3fc06a3d09113616eb46c8b6ab8b3b580a7ba209f1789440"
       }
     ]
   }
