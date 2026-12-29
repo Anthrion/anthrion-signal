@@ -1,16 +1,16 @@
 {
   "version": 1,
-  "generation": 758,
+  "generation": 759,
   "data_code": "56ed6cba942b20f5921899b5bdd1f1c1b69e15f5a009e9e76f71f77cb2427ef6",
-  "sha256": "74a952405a6b5f99f7ebebb81ef4784f944b81dd8bd9cfb7c8b0ca3ba22ca0c4",
-  "key": "signal-public-v1-74a952405a6b5f99f7ebebb81ef4784f944b81dd8bd9cfb7c8b0ca3ba22ca0c4-52536286216-1",
-  "public_bytes": 695289040,
+  "sha256": "7541a9350b5be3e5ea90c0dcaa5d3d1de3ad54065a9184f99bb8d4d3daae5f4b",
+  "key": "signal-public-v1-7541a9350b5be3e5ea90c0dcaa5d3d1de3ad54065a9184f99bb8d4d3daae5f4b-52579194439-1",
+  "public_bytes": 694742415,
   "public_files": 7066,
-  "inputs": "dd946597f4f38b54986f7141a3ab731fb6f0977fda01e6bc43a250be83df47ce",
-  "validated_at": "2026-12-29T15:00:03.979488+00:00",
+  "inputs": "b5f004b1c64b29c5df28c2cfc452bad98da05952f9a86973c2f339e0d12cc0ba",
+  "validated_at": "2026-12-29T18:33:03.524551+00:00",
   "signature": {
     "code": "bee9579d7c99e3187ae67868f1e1168d7e9ae4cb73b89fdc7bdc0e8fd16906a3",
-    "content": "e6982f20e2941e97e29d221d8aed579469b7f46caf87205f3d68d35cf4eb123f",
+    "content": "f8b90eb28107676ad00728d1528542e4e8c046fb41e04009f0d406420557f3ec",
     "translations": "90431408d36ce16f60a1be5410496e613f006ad3bfdf6d1ffe968be5738e3494",
     "health": [
       [
@@ -323,14 +323,14 @@
   "storage": {
     "version": 1,
     "kind": "public",
-    "digest": "74a952405a6b5f99f7ebebb81ef4784f944b81dd8bd9cfb7c8b0ca3ba22ca0c4",
-    "tag": "signal-data-v1-public-74a952405a6b5f99f7ebebb81ef4784f944b81dd8bd9cfb7c8b0ca3ba22ca0c4",
-    "release_id": 502557358,
+    "digest": "7541a9350b5be3e5ea90c0dcaa5d3d1de3ad54065a9184f99bb8d4d3daae5f4b",
+    "tag": "signal-data-v1-public-7541a9350b5be3e5ea90c0dcaa5d3d1de3ad54065a9184f99bb8d4d3daae5f4b",
+    "release_id": 502843391,
     "assets": [
       {
         "name": "public-data.tar.gz",
-        "bytes": 667189717,
-        "sha256": "74a952405a6b5f99f7ebebb81ef4784f944b81dd8bd9cfb7c8b0ca3ba22ca0c4"
+        "bytes": 666667833,
+        "sha256": "7541a9350b5be3e5ea90c0dcaa5d3d1de3ad54065a9184f99bb8d4d3daae5f4b"
       }
     ]
   }
