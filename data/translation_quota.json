@@ -170,40 +170,77 @@
       }
     },
     "52809518774-1": {
-      "closed": false,
+      "closed": true,
       "day": "2026-12-30",
       "limits": {
         "gemini-3.1-flash-lite": 75,
         "gemini-3.5-flash-lite": 75
       },
-      "used": {}
+      "started": true,
+      "used": {
+        "gemini-3.1-flash-lite": 24,
+        "gemini-3.5-flash-lite": 2
+      }
     }
   },
   "models": {
     "gemini-3.1-flash-lite": {
       "blocked_reason": "transient",
-      "blocked_until": 1798632581.7085855,
-      "consecutive_errors": 1,
+      "blocked_until": 1798656060.6131766,
+      "consecutive_errors": 0,
       "days": {
         "2026-12-28": 152,
         "2026-12-29": 356,
-        "2026-12-30": 161
+        "2026-12-30": 110
       },
-      "recent": [],
+      "recent": [
+        {
+          "at": 1798656060.6172051,
+          "tokens": 26200
+        },
+        {
+          "at": 1798656060.7019656,
+          "tokens": 17774
+        },
+        {
+          "at": 1798656060.7533443,
+          "tokens": 4138
+        },
+        {
+          "at": 1798656075.9750018,
+          "tokens": 13746
+        },
+        {
+          "at": 1798656076.0611176,
+          "tokens": 4783
+        },
+        {
+          "at": 1798656099.6168954,
+          "tokens": 22888
+        },
+        {
+          "at": 1798656099.704108,
+          "tokens": 15802
+        },
+        {
+          "at": 1798656099.7646859,
+          "tokens": 5321
+        }
+      ],
       "usage": {
-        "candidatesTokenCount": 26339623,
-        "promptTokenCount": 34440276,
+        "candidatesTokenCount": 26365381,
+        "promptTokenCount": 34476916,
         "thoughtsTokenCount": 0
       }
     },
     "gemini-3.5-flash-lite": {
       "blocked_reason": "transient",
-      "blocked_until": 1798632620.2011209,
-      "consecutive_errors": 5,
+      "blocked_until": 1798657760.0113,
+      "consecutive_errors": 6,
       "days": {
         "2026-12-28": 198,
         "2026-12-29": 236,
-        "2026-12-30": 81
+        "2026-12-30": 8
       },
       "recent": [],
       "usage": {
