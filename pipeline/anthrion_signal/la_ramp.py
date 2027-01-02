@@ -9,6 +9,20 @@ from .normalise import base
 from .utils import clean, iso, parse_date
 
 FIELDS = ("rampid", "title", "stagename", "category", "type", "bidpost", "closedate", "department", "url")
+COUNT_QUERY = "count(*) as total, count(rampid) as with_id, count(distinct rampid) as identifiers"
+
+
+def verify_live_count(http, source, result, revision, size):
+    """Column statistics can lag a revision. Verify the whole table without fetching rows again."""
+    result.pages += 1
+    counts = http.json(source["url"], params={"$select": COUNT_QUERY})
+    if (not isinstance(counts, list) or len(counts) != 1 or not isinstance(counts[0], dict)
+            or any(str(counts[0].get(key)) != str(size) for key in ("total", "with_id", "identifiers"))):
+        raise SourceUnavailable("LA RAMP returned an incomplete snapshot")
+    result.pages += 1
+    confirmed = http.json(source["metadata_url"])
+    if not isinstance(confirmed, dict) or confirmed.get("rowsUpdatedAt") != revision:
+        raise SourceUnavailable("LA RAMP changed during count verification; previous snapshot retained")
 
 
 def collect_la_ramp(source, state, frozen, http, settings, terms):
@@ -35,8 +49,12 @@ def collect_la_ramp(source, state, frozen, http, settings, terms):
             raise SourceUnavailable("LA RAMP changed during collection; previous snapshot retained")
         id_column = next((c for c in after.get("columns", []) if c.get("fieldName") == "rampid"), {})
         expected = id_column.get("cachedContents", {}).get("count")
-        if expected is None or int(expected) != len(rows):
+        if expected is None:
             raise SourceUnavailable("LA RAMP returned an incomplete snapshot")
+        if int(expected) != len(rows):
+            if result.pages + 2 > settings["max_pages"]:
+                raise SourceUnavailable("LA RAMP needs two more requests to verify the snapshot count")
+            verify_live_count(http, source, result, revision, len(rows))
         current = {}
         for row in rows:
             ident = str(row.get("rampid", "")) if isinstance(row, dict) else ""
