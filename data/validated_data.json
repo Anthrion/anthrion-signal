@@ -1,16 +1,16 @@
 {
   "version": 1,
-  "generation": 783,
+  "generation": 784,
   "data_code": "56ed6cba942b20f5921899b5bdd1f1c1b69e15f5a009e9e76f71f77cb2427ef6",
-  "sha256": "149f5881957cd3e23ae50e64cb3078be5dacd3498e986f6059463023dfa8668d",
-  "key": "signal-public-v1-149f5881957cd3e23ae50e64cb3078be5dacd3498e986f6059463023dfa8668d-53223620076-1",
-  "public_bytes": 702161038,
-  "public_files": 7108,
-  "inputs": "0d32eebe67b64237b54d4eb92acce700b45d4f247829e5f4375b64e30c1c37bf",
-  "validated_at": "2027-01-02T01:55:49.216063+00:00",
+  "sha256": "3eb1bbf5bef0c77968a33331feb8d6afe9a1cffa6dbdc711239c2d76a5143f33",
+  "key": "signal-public-v1-3eb1bbf5bef0c77968a33331feb8d6afe9a1cffa6dbdc711239c2d76a5143f33-53263497038-1",
+  "public_bytes": 702409564,
+  "public_files": 7110,
+  "inputs": "2241174b74c74192c93dd531823144fb1972ffbc9b075ce2e939520661ef5877",
+  "validated_at": "2027-01-02T07:45:44.795807+00:00",
   "signature": {
     "code": "bee9579d7c99e3187ae67868f1e1168d7e9ae4cb73b89fdc7bdc0e8fd16906a3",
-    "content": "ab2ffbdb4e78f17a09736682214fa337df6f1710cba48bc6389d3780c7f71c77",
+    "content": "37415543604a3184bc090ca7e513a0956f77e31b6b0ada4dcb05029beb741046",
     "translations": "1a723f4e769379173f6b5072f22bd91724ec7daf9db7f310a2ad3488c52bff5e",
     "health": [
       [
@@ -323,14 +323,14 @@
   "storage": {
     "version": 1,
     "kind": "public",
-    "digest": "149f5881957cd3e23ae50e64cb3078be5dacd3498e986f6059463023dfa8668d",
-    "tag": "signal-data-v1-public-149f5881957cd3e23ae50e64cb3078be5dacd3498e986f6059463023dfa8668d",
-    "release_id": 507130869,
+    "digest": "3eb1bbf5bef0c77968a33331feb8d6afe9a1cffa6dbdc711239c2d76a5143f33",
+    "tag": "signal-data-v1-public-3eb1bbf5bef0c77968a33331feb8d6afe9a1cffa6dbdc711239c2d76a5143f33",
+    "release_id": 507367986,
     "assets": [
       {
         "name": "public-data.tar.gz",
-        "bytes": 673813465,
-        "sha256": "149f5881957cd3e23ae50e64cb3078be5dacd3498e986f6059463023dfa8668d"
+        "bytes": 674042900,
+        "sha256": "3eb1bbf5bef0c77968a33331feb8d6afe9a1cffa6dbdc711239c2d76a5143f33"
       }
     ]
   }
